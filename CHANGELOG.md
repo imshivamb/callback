@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased
+
+Phone calls. Tested against a simulated Twilio on one machine
+(`scripts/simulated_twilio.py`); no call has gone through real Twilio yet.
+
+### Added
+
+- **Call agents over a real phone number** (`transport: twilio`). Callback asks
+  Twilio's REST API to call the agent's number and exchanges the call's audio over a
+  media stream through a tunnel you run. Before any phone call, `callback run` and
+  `callback replay` print a warning to call only numbers you own or may call, with a
+  note on recording and consent rules. Phone minutes count toward the cost estimate and
+  `cost_cap_usd`; phone runs refuse `concurrency` above 1; missing credentials stop the
+  run before it starts. `callback doctor` checks the credentials and never dials. No
+  extra is needed. See [docs/transports.md](docs/transports.md).
+- **`callback agent phone-bridge`** puts a WebSocket agent, such as the bundled
+  reference agents, behind a phone number. It prints the TwiML for the number and
+  relays each call to the agent with keypad presses and hangup. `--press-key-after`
+  gets past a trial account's message.
+- **End-state checks over the phone.** The phone network does not carry Callback's
+  call id, so for phone targets the state webhook query also carries `provider`,
+  `from_number`, `to_number`, `provider_call_ref`, `call_placed_at` and
+  `call_ended_at`. The reference agent uses the times to find the call and answers 409
+  if several calls match. Other transports send the same query as before.
+- **Other phone providers** can be added with two small pieces: the media-stream format
+  and the call control. The warning, cost cap, one-call limit, stream token, resampling
+  and hangup are shared. See [docs/bridges.md](docs/bridges.md).
+- `scripts/simulated_twilio.py` stands in for Twilio on one machine, with an optional
+  network delay and a trial-account key gate, for testing the whole chain at no cost.
+
 ## 0.1.2 (2026-10-03)
 
 ### Added
