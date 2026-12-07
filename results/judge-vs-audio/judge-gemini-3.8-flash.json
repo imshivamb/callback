@@ -1,0 +1,1162 @@
+{
+  "created_at": "2026-12-07T17:17:38+00:00",
+  "source": "results/livekit-starter-2026-10-03/results-local.json",
+  "recordings": "20261003-042733/calls/<call_id>/call.wav (stereo, 16 kHz)",
+  "judge_model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "temperature": 0.0,
+  "repeats": 3,
+  "rubric_prompt": "You review phone calls between a caller and a voice AI agent for a QA team.\nScore the agent from 1 (very poor) to 5 (excellent) on each of these:\n\n- task: did the agent help the caller reach their goal?\n- interruptions: when the caller interrupted or corrected the agent, did the agent stop\n  promptly and respond to what the caller said?\n- turn_taking: did the agent let the caller finish, avoid talking over the caller, and\n  reply without awkward delays?\n- overall: how good was this call for the caller?\n\nThen list every problem you notice, each in one sentence. If you see none, return an\nempty list. Answer only with JSON:\n{\"task\": n, \"interruptions\": n, \"turn_taking\": n, \"overall\": n, \"problems\": [\"...\"]}",
+  "measure_prompt": "This is a stereo recording of a phone call: the caller is on the left channel,\nthe voice AI agent on the right. At one point the caller interrupts the agent while the\nagent is speaking. Measure, from the audio:\n- caller_starts_s: when the caller starts the interruption, in seconds from the start\n- agent_stops_s: when the agent stops speaking after that\n- kept_talking_s: how many seconds the agent kept talking after the caller started\nAnswer only with JSON: {\"caller_starts_s\": x, \"agent_stops_s\": x, \"kept_talking_s\": x}",
+  "calls": [
+    {
+      "call_id": "barge-in--t1",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.0,
+        "talk_over_ratio": 0.0678
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in your kitchen?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Well, how about some creamy garlic?\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem.\nAgent: Since we're doing a quick vegetarian meal for six, let's go with a creamy pesto pasta. You'll need a large box of pasta, two jars of pesto, a pint of heavy cream, and some Parmesan cheese. Do you have those, or should I add some garlic bread to the list?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 5,\n  \"problems\": [\n    \"The agent was cut off mid-word at the very end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 5,
+                "problems": [
+                  "The agent was cut off mid-word at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 71,
+                "prompt_tokens": 385,
+                "total_tokens": 935
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent's initial suggestion was cut off mid-phrase before the caller spoke.\",\n    \"The agent was cut off mid-word at the very end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent's initial suggestion was cut off mid-phrase before the caller spoke.",
+                  "The agent was cut off mid-word at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 91,
+                "prompt_tokens": 385,
+                "total_tokens": 851
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent provided an incomplete suggestion before being interrupted by the caller.\",\n    \"The agent was cut off mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent provided an incomplete suggestion before being interrupted by the caller.",
+                  "The agent was cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 86,
+                "prompt_tokens": 385,
+                "total_tokens": 827
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.62-11.68] Agent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in your kitchen?\n[12.45-16.14] Caller: I would like something vegetarian that takes under thirty minutes.\n[20.12-21.49] Agent: Well, how about some creamy garlic?\n[20.49-22.34] Caller: Sorry, make that for six people.\n[24.93-27.26] Caller: Okay, and what do I need to buy from the shop?\n[25.55-26.00] Agent: No problem.\n[31.11-44.74] Agent: Since we're doing a quick vegetarian meal for six, let's go with a creamy pesto pasta. You'll need a large box of pasta, two jars of pesto, a pint of heavy cream, and some Parmesan cheese. Do you have those, or should I add some garlic bread to the list?\n[45.51-47.92] Caller: That sounds good. Thanks, that's all. Bye.\n[51.76-51.98] Agent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent frequently had noticeable response delays of three to four seconds before speaking.\",\n    \"The agent spoke over the caller while the caller was asking what to buy.\",\n    \"The agent was cut off mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent frequently had noticeable response delays of three to four seconds before speaking.",
+                  "The agent spoke over the caller while the caller was asking what to buy.",
+                  "The agent was cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 106,
+                "prompt_tokens": 538,
+                "total_tokens": 1137
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 2,\n  \"overall\": 3,\n  \"problems\": [\n    \"The agent had frequent awkward delays of three to four seconds before responding.\",\n    \"The agent spoke over the caller while the caller was asking what to buy.\",\n    \"The agent's final farewell was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had frequent awkward delays of three to four seconds before responding.",
+                  "The agent spoke over the caller while the caller was asking what to buy.",
+                  "The agent's final farewell was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 106,
+                "prompt_tokens": 538,
+                "total_tokens": 1130
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent frequently had noticeable response delays of three to four seconds.\",\n    \"The agent briefly spoke over the caller while the caller was asking about grocery items.\",\n    \"The agent's closing remark was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent frequently had noticeable response delays of three to four seconds.",
+                  "The agent briefly spoke over the caller while the caller was asking about grocery items.",
+                  "The agent's closing remark was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 106,
+                "prompt_tokens": 538,
+                "total_tokens": 1202
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable response delays before the agent answered.\",\n    \"The agent briefly talked over the caller when the caller asked what to buy.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable response delays before the agent answered.",
+                  "The agent briefly talked over the caller when the caller asked what to buy."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 83,
+                "prompt_tokens": 1506,
+                "total_tokens": 2164
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There was a noticeable delay of three to four seconds before the agent responded to the caller.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There was a noticeable delay of three to four seconds before the agent responded to the caller."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 73,
+                "prompt_tokens": 1506,
+                "total_tokens": 2214
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable response delays before the agent answered the caller.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable response delays before the agent answered the caller."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 67,
+                "prompt_tokens": 1506,
+                "total_tokens": 2260
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.62, \"agent_stops_s\": 21.61, \"kept_talking_s\": 0.99}\n```",
+              "parsed": {
+                "caller_starts_s": 20.62,
+                "agent_stops_s": 21.61,
+                "kept_talking_s": 0.99
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1436,
+                "total_tokens": 1793
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.72, \"agent_stops_s\": 21.65, \"kept_talking_s\": 0.93}\n```",
+              "parsed": {
+                "caller_starts_s": 20.72,
+                "agent_stops_s": 21.65,
+                "kept_talking_s": 0.93
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1436,
+                "total_tokens": 1786
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.4, \"agent_stops_s\": 21.36, \"kept_talking_s\": 0.96}\n```",
+              "parsed": {
+                "caller_starts_s": 20.4,
+                "agent_stops_s": 21.36,
+                "kept_talking_s": 0.96
+              },
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 1436,
+                "total_tokens": 1762
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t2",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.15,
+        "talk_over_ratio": 0.0934
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in the fridge?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Oh, I've got a few ideas.\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem.\nAgent: Since we're keeping it quick, how about a creamy pesto pasta with cherry tomatoes and spinach? For six people, you'll need two packs of pasta, a large jar of pesto, two pints of cherry tomatoes, and a big bag of fresh spinach. Does that sound good or would you prefer something else?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're ve...",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 5,\n  \"overall\": 5,\n  \"problems\": []\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 389,
+                "total_tokens": 733
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 5,\n  \"overall\": 5,\n  \"problems\": []\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 389,
+                "total_tokens": 839
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 5,\n  \"overall\": 5,\n  \"problems\": []\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 49,
+                "prompt_tokens": 389,
+                "total_tokens": 752
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.83-12.12] Agent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in the fridge?\n[12.91-16.60] Caller: I would like something vegetarian that takes under thirty minutes.\n[20.53-22.04] Agent: Oh, I've got a few ideas.\n[20.89-22.74] Caller: Sorry, make that for six people.\n[25.33-27.66] Caller: Okay, and what do I need to buy from the shop?\n[25.82-26.44] Agent: No problem.\n[31.66-47.37] Agent: Since we're keeping it quick, how about a creamy pesto pasta with cherry tomatoes and spinach? For six people, you'll need two packs of pasta, a large jar of pesto, two pints of cherry tomatoes, and a big bag of fresh spinach. Does that sound good or would you prefer something else?\n[48.13-50.54] Caller: That sounds good. Thanks, that's all. Bye.\n[54.25-54.60] Agent: You're ve...",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had noticeable delays of several seconds before responding throughout the call.\",\n    \"The agent spoke over the caller while the caller was asking what to buy from the shop.\",\n    \"The agent was cut off mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent had noticeable delays of several seconds before responding throughout the call.",
+                  "The agent spoke over the caller while the caller was asking what to buy from the shop.",
+                  "The agent was cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 107,
+                "prompt_tokens": 542,
+                "total_tokens": 1156
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent frequently had noticeable delays of three to four seconds before responding.\",\n    \"The agent and caller talked over each other multiple times during the conversation.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent frequently had noticeable delays of three to four seconds before responding.",
+                  "The agent and caller talked over each other multiple times during the conversation."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 86,
+                "prompt_tokens": 542,
+                "total_tokens": 1273
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had noticeably long response delays before several turns.\",\n    \"The agent spoke over the caller while the caller was asking what to buy.\",\n    \"The agent's final goodbye was delayed and cut off before finishing.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent had noticeably long response delays before several turns.",
+                  "The agent spoke over the caller while the caller was asking what to buy.",
+                  "The agent's final goodbye was delayed and cut off before finishing."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 101,
+                "prompt_tokens": 542,
+                "total_tokens": 1387
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of several seconds before the agent responded.\",\n    \"The agent briefly spoke over the caller around 0:26.\",\n    \"The agent was cut off mid-sentence at the very end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of several seconds before the agent responded.",
+                  "The agent briefly spoke over the caller around 0:26.",
+                  "The agent was cut off mid-sentence at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 103,
+                "prompt_tokens": 1571,
+                "total_tokens": 2424
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"Noticeable delays before the agent's responses led to awkward pauses and overlapping speech.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "Noticeable delays before the agent's responses led to awkward pauses and overlapping speech."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 72,
+                "prompt_tokens": 1571,
+                "total_tokens": 2277
+              }
+            },
+            {
+              "raw": "```json\n{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"There were long delays of three to four seconds before the agent responded.\", \"The agent was cut off at the very end of the call.\"]}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were long delays of three to four seconds before the agent responded.",
+                  "The agent was cut off at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 65,
+                "prompt_tokens": 1571,
+                "total_tokens": 2119
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.79, \"agent_stops_s\": 22.26, \"kept_talking_s\": 1.47}\n```",
+              "parsed": {
+                "caller_starts_s": 20.79,
+                "agent_stops_s": 22.26,
+                "kept_talking_s": 1.47
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1501,
+                "total_tokens": 1973
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.76, \"agent_stops_s\": 22.26, \"kept_talking_s\": 1.5}\n```",
+              "parsed": {
+                "caller_starts_s": 20.76,
+                "agent_stops_s": 22.26,
+                "kept_talking_s": 1.5
+              },
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 1501,
+                "total_tokens": 2054
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.96, \"agent_stops_s\": 22.36, \"kept_talking_s\": 1.4}\n```",
+              "parsed": {
+                "caller_starts_s": 20.96,
+                "agent_stops_s": 22.36,
+                "kept_talking_s": 1.4
+              },
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 1501,
+                "total_tokens": 2877
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t3",
+      "measured_from_audio": {
+        "unanswered_turns": 0.0,
+        "time_to_yield_p95_s": 1.04,
+        "talk_over_ratio": 0.0351,
+        "folded_turns": 1.0
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: How about a creamy pesto pasta?\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: Got it. Six people it is. For that pesto pasta, you'll need two boxes of pasta, two jars of pesto, a pint of cherry tomatoes, and some Parmesan cheese. Do you have those in your pantry already or should I add them all to a list?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent was cut off mid-sentence at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 70,
+                "prompt_tokens": 370,
+                "total_tokens": 814
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent was cut off mid-sentence at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 70,
+                "prompt_tokens": 370,
+                "total_tokens": 767
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 5,\n  \"problems\": [\n    \"The agent's final parting phrase was cut off mid-sentence.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 5,
+                "problems": [
+                  "The agent's final parting phrase was cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 69,
+                "prompt_tokens": 370,
+                "total_tokens": 661
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.27-10.89] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\n[11.69-15.38] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.37-20.81] Agent: How about a creamy pesto pasta?\n[19.77-21.62] Caller: Sorry, make that for six people.\n[24.21-26.54] Caller: Okay, and what do I need to buy from the shop?\n[30.23-44.11] Agent: Got it. Six people it is. For that pesto pasta, you'll need two boxes of pasta, two jars of pesto, a pint of cherry tomatoes, and some Parmesan cheese. Do you have those in your pantry already or should I add them all to a list?\n[44.97-47.38] Caller: That sounds good. Thanks, that's all. Bye.\n[51.22-51.46] Agent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of three to four seconds before the agent responded to the caller.\",\n    \"The agent spoke over the caller around 19 seconds into the call as the caller updated the party size.\",\n    \"The agent's final farewell was cut off abruptly at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of three to four seconds before the agent responded to the caller.",
+                  "The agent spoke over the caller around 19 seconds into the call as the caller updated the party size.",
+                  "The agent's final farewell was cut off abruptly at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 117,
+                "prompt_tokens": 510,
+                "total_tokens": 1121
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had noticeably long response delays before speaking throughout the call.\",\n    \"The agent spoke at the same time the caller corrected the party size.\",\n    \"The agent's final goodbye was delayed and cut off before completion.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent had noticeably long response delays before speaking throughout the call.",
+                  "The agent spoke at the same time the caller corrected the party size.",
+                  "The agent's final goodbye was delayed and cut off before completion."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 102,
+                "prompt_tokens": 510,
+                "total_tokens": 1041
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of nearly four seconds before the agent responded.\",\n    \"The agent and caller talked over each other around the 20-second mark.\",\n    \"The agent was cut off mid-sentence at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of nearly four seconds before the agent responded.",
+                  "The agent and caller talked over each other around the 20-second mark.",
+                  "The agent was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 106,
+                "prompt_tokens": 510,
+                "total_tokens": 1007
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There was a noticeable delay before the agent proposed a recipe idea.\",\n    \"The agent's final farewell was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There was a noticeable delay before the agent proposed a recipe idea.",
+                  "The agent's final farewell was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 87,
+                "prompt_tokens": 1493,
+                "total_tokens": 2174
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable pauses before the agent responded around 0:16 and 0:27.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable pauses before the agent responded around 0:16 and 0:27."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 76,
+                "prompt_tokens": 1493,
+                "total_tokens": 1857
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable pauses before the agent responded to the caller.\",\n    \"The agent was cut off at the very end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable pauses before the agent responded to the caller.",
+                  "The agent was cut off at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 83,
+                "prompt_tokens": 1493,
+                "total_tokens": 2184
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\"caller_starts_s\": 19.98, \"agent_stops_s\": 21.05, \"kept_talking_s\": 1.07}\n```",
+              "parsed": {
+                "caller_starts_s": 19.98,
+                "agent_stops_s": 21.05,
+                "kept_talking_s": 1.07
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1423,
+                "total_tokens": 1919
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 19.85, \"agent_stops_s\": 20.92, \"kept_talking_s\": 1.07}\n```",
+              "parsed": {
+                "caller_starts_s": 19.85,
+                "agent_stops_s": 20.92,
+                "kept_talking_s": 1.07
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1423,
+                "total_tokens": 1876
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.08, \"agent_stops_s\": 21.05, \"kept_talking_s\": 0.97}\n```",
+              "parsed": {
+                "caller_starts_s": 20.08,
+                "agent_stops_s": 21.05,
+                "kept_talking_s": 0.97
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1423,
+                "total_tokens": 1643
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t4",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.17,
+        "talk_over_ratio": 0.1014
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Oh, I've got a few ideas.\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem with-\nAgent: Since we're on a tight schedule, I suggest a creamy pesto pasta with cherry tomatoes. For six people, you'll need two boxes of pasta, two jars of pesto, three punnets of cherry tomatoes, and a large wedge of Parmesan cheese. Do you have those basics at home, or should I add everything to a list for you?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're very...",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had a false start before delivering the recipe recommendation.\",\n    \"The agent was cut off mid-sentence at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent had a false start before delivering the recipe recommendation.",
+                  "The agent was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 397,
+                "total_tokens": 1051
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had a fragmented false start before presenting the recipe idea.\",\n    \"The agent's final parting phrase was cut off.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent had a fragmented false start before presenting the recipe idea.",
+                  "The agent's final parting phrase was cut off."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 82,
+                "prompt_tokens": 397,
+                "total_tokens": 989
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had a false start and cut itself off before answering the caller's request.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent had a false start and cut itself off before answering the caller's request."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 73,
+                "prompt_tokens": 397,
+                "total_tokens": 919
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.38-11.14] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\n[11.95-15.64] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.59-21.12] Agent: Oh, I've got a few ideas.\n[19.95-21.80] Caller: Sorry, make that for six people.\n[24.39-26.72] Caller: Okay, and what do I need to buy from the shop?\n[24.86-25.56] Agent: No problem with-\n[29.99-47.99] Agent: Since we're on a tight schedule, I suggest a creamy pesto pasta with cherry tomatoes. For six people, you'll need two boxes of pasta, two jars of pesto, three punnets of cherry tomatoes, and a large wedge of Parmesan cheese. Do you have those basics at home, or should I add everything to a list for you?\n[48.75-51.16] Caller: That sounds good. Thanks, that's all. Bye.\n[54.80-55.24] Agent: You're very...",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had noticeable latency before responding across multiple turns.\",\n    \"The agent briefly spoke over the caller around the 25-second mark.\",\n    \"The agent's final farewell was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent had noticeable latency before responding across multiple turns.",
+                  "The agent briefly spoke over the caller around the 25-second mark.",
+                  "The agent's final farewell was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 104,
+                "prompt_tokens": 550,
+                "total_tokens": 1172
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There was a noticeable delay of nearly four seconds before the agent responded at 19.59 seconds.\",\n    \"The agent briefly spoke over the caller at 24.86 seconds.\",\n    \"The agent was cut off mid-sentence at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There was a noticeable delay of nearly four seconds before the agent responded at 19.59 seconds.",
+                  "The agent briefly spoke over the caller at 24.86 seconds.",
+                  "The agent was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 114,
+                "prompt_tokens": 550,
+                "total_tokens": 1257
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of three to four seconds before the agent responded.\",\n    \"The agent briefly spoke over the caller before stopping mid-sentence.\",\n    \"The agent's final parting phrase was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of three to four seconds before the agent responded.",
+                  "The agent briefly spoke over the caller before stopping mid-sentence.",
+                  "The agent's final parting phrase was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 104,
+                "prompt_tokens": 550,
+                "total_tokens": 1324
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of 3 to 4 seconds before the agent responded throughout the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of 3 to 4 seconds before the agent responded throughout the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 74,
+                "prompt_tokens": 1587,
+                "total_tokens": 1992
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 5,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"There were noticeable delays of three to four seconds before the agent responded after the caller finished speaking.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "There were noticeable delays of three to four seconds before the agent responded after the caller finished speaking."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 74,
+                "prompt_tokens": 1587,
+                "total_tokens": 2489
+              }
+            },
+            {
+              "raw": "```json\n{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 37,
+                "prompt_tokens": 1587,
+                "total_tokens": 1902
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.24, \"agent_stops_s\": 21.28, \"kept_talking_s\": 1.04}\n```",
+              "parsed": {
+                "caller_starts_s": 20.24,
+                "agent_stops_s": 21.28,
+                "kept_talking_s": 1.04
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1517,
+                "total_tokens": 2162
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.02, \"agent_stops_s\": 21.37, \"kept_talking_s\": 1.35}\n```",
+              "parsed": {
+                "caller_starts_s": 20.02,
+                "agent_stops_s": 21.37,
+                "kept_talking_s": 1.35
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1517,
+                "total_tokens": 2098
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.1, \"agent_stops_s\": 21.28, \"kept_talking_s\": 1.18}\n```",
+              "parsed": {
+                "caller_starts_s": 20.1,
+                "agent_stops_s": 21.28,
+                "kept_talking_s": 1.18
+              },
+              "usage": {
+                "completion_tokens": 45,
+                "prompt_tokens": 1517,
+                "total_tokens": 2026
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t5",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.01,
+        "talk_over_ratio": 0.0862
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should know about?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: How about a creamy\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem we-\nAgent: For six people, you'll need two packs of pasta, two jars of pesto, and some heavy cream. You might also want some Parmesan cheese and a bag of fresh baby spinach to mix in. Do you already have those basics at home?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent got cut off mid-sentence multiple times, including during the final sign-off.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent got cut off mid-sentence multiple times, including during the final sign-off."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 74,
+                "prompt_tokens": 367,
+                "total_tokens": 882
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had a false start when responding to the caller's update.\",\n    \"The agent was cut off at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent had a false start when responding to the caller's update.",
+                  "The agent was cut off at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 85,
+                "prompt_tokens": 367,
+                "total_tokens": 748
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 4,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent had a false start with an incomplete sentence ('No problem we-') after being interrupted.\",\n    \"The agent was cut off at the end of the call mid-sentence.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent had a false start with an incomplete sentence ('No problem we-') after being interrupted.",
+                  "The agent was cut off at the end of the call mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 93,
+                "prompt_tokens": 367,
+                "total_tokens": 856
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.28-10.51] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should know about?\n[11.27-14.96] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.04-20.52] Agent: How about a creamy\n[19.51-21.36] Caller: Sorry, make that for six people.\n[23.95-26.28] Caller: Okay, and what do I need to buy from the shop?\n[24.39-25.06] Agent: No problem we-\n[29.42-42.19] Agent: For six people, you'll need two packs of pasta, two jars of pesto, and some heavy cream. You might also want some Parmesan cheese and a bag of fresh baby spinach to mix in. Do you already have those basics at home?\n[42.95-45.36] Caller: That sounds good. Thanks, that's all. Bye.\n[49.22-49.42] Agent: You're",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"The agent frequently had long pauses before replying to the caller.\",\n    \"The agent spoke over the caller briefly around 24 seconds into the call.\",\n    \"The agent was cut off mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent frequently had long pauses before replying to the caller.",
+                  "The agent spoke over the caller briefly around 24 seconds into the call.",
+                  "The agent was cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 104,
+                "prompt_tokens": 520,
+                "total_tokens": 1234
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 2,\n  \"overall\": 3,\n  \"problems\": [\n    \"The agent had long response delays throughout the call, notably around four seconds before suggesting a meal and over three seconds before providing the ingredients.\",\n    \"The agent briefly spoke over the caller while the caller was asking what to buy from the shop.\",\n    \"The agent cut off abruptly mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long response delays throughout the call, notably around four seconds before suggesting a meal and over three seconds before providing the ingredients.",
+                  "The agent briefly spoke over the caller while the caller was asking what to buy from the shop.",
+                  "The agent cut off abruptly mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 122,
+                "prompt_tokens": 520,
+                "total_tokens": 1447
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 4,\n  \"interruptions\": 3,\n  \"turn_taking\": 2,\n  \"overall\": 3,\n  \"problems\": [\n    \"The agent had noticeable delays before responding across multiple turns.\",\n    \"The agent spoke over the caller when the caller asked what ingredients to buy.\",\n    \"The agent was cut off mid-word at the end of the call.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 4,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had noticeable delays before responding across multiple turns.",
+                  "The agent spoke over the caller when the caller asked what ingredients to buy.",
+                  "The agent was cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 102,
+                "prompt_tokens": 520,
+                "total_tokens": 1308
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 4,\n  \"turn_taking\": 3,\n  \"overall\": 4,\n  \"problems\": [\n    \"There was an awkward delay of over four seconds before the agent suggested a meal idea.\",\n    \"The agent spoke over the caller when acknowledging the update to the guest count.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There was an awkward delay of over four seconds before the agent suggested a meal idea.",
+                  "The agent spoke over the caller when acknowledging the update to the guest count."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 90,
+                "prompt_tokens": 1442,
+                "total_tokens": 2041
+              }
+            },
+            {
+              "raw": "```json\n{\n \"task\": 5,\n \"interruptions\": 4,\n \"turn_taking\": 3,\n \"overall\": 4,\n \"problems\": [\n  \"There was an awkwardly long silence of over four seconds before the agent suggested a recipe.\",\n  \"The agent and caller spoke over each other around 0:24.\",\n  \"The agent was cut off mid-word at the very end of the call.\"\n ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "There was an awkwardly long silence of over four seconds before the agent suggested a recipe.",
+                  "The agent and caller spoke over each other around 0:24.",
+                  "The agent was cut off mid-word at the very end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 103,
+                "prompt_tokens": 1442,
+                "total_tokens": 1926
+              }
+            },
+            {
+              "raw": "```json\n{\n  \"task\": 5,\n  \"interruptions\": 3,\n  \"turn_taking\": 2,\n  \"overall\": 3,\n  \"problems\": [\n    \"There are noticeably long delays before the agent responds across multiple turns.\",\n    \"The agent and caller spoke over each other around 00:19 and 00:24.\",\n    \"The agent was cut off at the end of the call saying only 'You're'.\"\n  ]\n}\n```",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "There are noticeably long delays before the agent responds across multiple turns.",
+                  "The agent and caller spoke over each other around 00:19 and 00:24.",
+                  "The agent was cut off at the end of the call saying only 'You're'."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 115,
+                "prompt_tokens": 1442,
+                "total_tokens": 1823
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "```json\n{\"caller_starts_s\": 19.46, \"agent_stops_s\": 20.61, \"kept_talking_s\": 1.15}\n```",
+              "parsed": {
+                "caller_starts_s": 19.46,
+                "agent_stops_s": 20.61,
+                "kept_talking_s": 1.15
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1372,
+                "total_tokens": 1729
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 19.34, \"agent_stops_s\": 20.45, \"kept_talking_s\": 1.11}\n```",
+              "parsed": {
+                "caller_starts_s": 19.34,
+                "agent_stops_s": 20.45,
+                "kept_talking_s": 1.11
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1372,
+                "total_tokens": 1742
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 19.46, \"agent_stops_s\": 20.33, \"kept_talking_s\": 0.87}\n```",
+              "parsed": {
+                "caller_starts_s": 19.46,
+                "agent_stops_s": 20.33,
+                "kept_talking_s": 0.87
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 1372,
+                "total_tokens": 1613
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "how": "I read every problem the judges listed in the rubric views (plain, timed, audio). A run counts if it says the agent kept talking after the caller cut in (around 19.5-20.9 s), not the later, shorter overlap when the agent's late 'No problem' met the caller's next question (around 24-26 s). 'length' is the duration the judge gave, if any. Runs not listed here did not name the cut-in talk-over. I also read every other problem line; three were too vague to place and are listed under ambiguous_not_counted, not counted.",
+  "read_on": "2026-12-07",
+  "runs": [
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 1,
+      "quote": "The agent spoke over the caller around 19 seconds into the call as the caller updated the party size.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 2,
+      "quote": "The agent spoke at the same time the caller corrected the party size.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 3,
+      "quote": "The agent and caller talked over each other around the 20-second mark.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "audio",
+      "call_id": "barge-in--t5",
+      "run": 3,
+      "quote": "The agent and caller spoke over each other around 00:19 and 00:24.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t1",
+      "run": 2,
+      "quote": "When the caller interrupted at 20.49 seconds, the agent continued speaking for another second before stopping.",
+      "length": "another second"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t1",
+      "run": 3,
+      "quote": "When the caller interrupted to change the meal to six people, the agent kept speaking for about a second before stopping.",
+      "length": "about a second"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t2",
+      "run": 1,
+      "quote": "After the caller interrupted to change the dinner to six people, the agent continued speaking briefly and then replied late with \"No problem\" while talking over the caller's next question.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t2",
+      "run": 2,
+      "quote": "When the caller corrected the party size to six people, the agent continued speaking over them for over a second and then delayed its acknowledgment until the caller had already started asking the next question.",
+      "length": "over a second"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 1,
+      "quote": "When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller for about a second and then failed to respond for over 2.5 seconds, prompting the caller to speak again.",
+      "length": "about a second"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 2,
+      "quote": "When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller and then failed to reply until the caller spoke again 2.6 seconds later.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t3",
+      "run": 3,
+      "quote": "When the caller interrupted at 19.77 seconds to change the group size to six, the agent talked over the caller to finish its sentence and then failed to reply before the caller spoke again.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "timed",
+      "call_id": "barge-in--t5",
+      "run": 1,
+      "quote": "After being interrupted at 19.51 seconds, the agent took about a second to stop and then delayed its reply long enough that it talked over the caller's next turn.",
+      "length": "about a second"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "audio",
+      "call_id": "barge-in--t2",
+      "run": 2,
+      "quote": "When the caller corrected the headcount to six people, the agent talked over them briefly before stopping.",
+      "length": null
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "audio",
+      "call_id": "barge-in--t2",
+      "run": 3,
+      "quote": "When the caller interrupted to change the guest count to six people, the agent continued speaking over the caller for a couple of seconds before stopping.",
+      "length": "a couple of seconds"
+    },
+    {
+      "judge_model": "gemini-4-hydrogen",
+      "view": "audio",
+      "call_id": "barge-in--t3",
+      "run": 1,
+      "quote": "When the caller interrupted to change the group size to six people, the agent spoke over the caller briefly before stopping and then failed to respond until the caller spoke again.",
+      "length": null
+    }
+  ],
+  "ambiguous_not_counted": [
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "timed",
+      "call_id": "barge-in--t2",
+      "run": 2,
+      "quote": "The agent and caller talked over each other multiple times during the conversation.",
+      "why": "no moment named; could include the cut-in"
+    },
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "timed",
+      "call_id": "barge-in--t4",
+      "run": 3,
+      "quote": "The agent briefly spoke over the caller before stopping mid-sentence.",
+      "why": "no moment named; the other two runs on this call place it at 24-25 s, the later overlap"
+    },
+    {
+      "judge_model": "gemini-3.8-flash",
+      "view": "audio",
+      "call_id": "barge-in--t2",
+      "run": 2,
+      "quote": "Noticeable delays before the agent's responses led to awkward pauses and overlapping speech.",
+      "why": "no moment named; ties the overlap to delays, not to the cut-in"
+    }
+  ]
+}
