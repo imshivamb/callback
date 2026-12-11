@@ -1,3 +1,4 @@
+import os
 from abc import abstractmethod
 from typing import Annotated, Literal
 
@@ -53,14 +54,22 @@ class PhoneTarget(StrictModel):
 
 
 class TwilioTarget(PhoneTarget):
-    """An agent behind a real phone number, called through Twilio."""
+    """An agent behind a real phone number, called through Twilio.
+
+    Signs in with an API key and secret when the key is set (what Twilio recommends:
+    a key can be revoked alone), otherwise with the account's auth token.
+    """
 
     transport: Literal["twilio"] = "twilio"
     account_sid_env: str = "TWILIO_ACCOUNT_SID"
+    api_key_env: str = "TWILIO_API_KEY"
+    api_secret_env: str = "TWILIO_API_SECRET"
     auth_token_env: str = "TWILIO_AUTH_TOKEN"
     usd_per_minute: float = Field(default=0.014, ge=0)
 
     def credential_envs(self) -> tuple[str, ...]:
+        if os.environ.get(self.api_key_env):
+            return (self.account_sid_env, self.api_key_env, self.api_secret_env)
         return (self.account_sid_env, self.auth_token_env)
 
 

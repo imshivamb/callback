@@ -29,6 +29,9 @@ Phone calls. Tested against a simulated Twilio on one machine
   and hangup are shared. See [docs/bridges.md](docs/bridges.md).
 - `scripts/simulated_twilio.py` stands in for Twilio on one machine, with an optional
   network delay and a trial-account key gate, for testing the whole chain at no cost.
+- **Twilio API keys.** Set `TWILIO_API_KEY` and `TWILIO_API_SECRET` (with
+  `TWILIO_ACCOUNT_SID`) to sign in with an API key, as Twilio recommends, instead of the
+  account's auth token.
 
 ## 0.1.2 (2026-10-03)
 

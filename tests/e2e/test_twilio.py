@@ -18,6 +18,8 @@ def credentials(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("TWILIO_ACCOUNT_SID", "AC_test")
     monkeypatch.setenv("TWILIO_AUTH_TOKEN", "secret")
     monkeypatch.delenv(API_BASE_ENV, raising=False)
+    monkeypatch.delenv("TWILIO_API_KEY", raising=False)
+    monkeypatch.delenv("TWILIO_API_SECRET", raising=False)
 
 
 class FakeRest:
@@ -169,3 +171,33 @@ def test_doctor_checks_phone_credentials_without_dialling(
     write("callback.yaml", PHONE_CONFIG.format(concurrency=1, cap=1.0))
     done = run_cli("doctor")
     assert "TWILIO_AUTH_TOKEN is not set" in done.stdout, done.stdout
+
+
+async def test_an_api_key_signs_in_instead_of_the_auth_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("TWILIO_API_KEY", "SK_test")
+    monkeypatch.setenv("TWILIO_API_SECRET", "key-secret")
+    rest = FakeRest()
+    await _dialer(rest).place_call("+1555", "+1556", "wss://x/media/t", "c")
+    path, _, auth = rest.requests[0]
+    assert path == "/2010-04-01/Accounts/AC_test/Calls.json"  # the account, not the key
+    assert auth == "Basic " + base64.b64encode(b"SK_test:key-secret").decode()
+
+
+def test_an_api_key_without_its_secret_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("TWILIO_API_KEY", "SK_test")
+    monkeypatch.delenv("TWILIO_API_SECRET", raising=False)
+    with pytest.raises(TransportError, match="TWILIO_API_SECRET"):
+        TwilioDialer().check_credentials()
+
+
+def test_doctor_accepts_an_api_key_without_an_auth_token(
+    run_cli, write, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("TWILIO_AUTH_TOKEN")
+    monkeypatch.setenv("TWILIO_API_KEY", "SK_test")
+    monkeypatch.setenv("TWILIO_API_SECRET", "key-secret")
+    write("callback.yaml", PHONE_CONFIG.format(concurrency=1, cap=1.0))
+    done = run_cli("doctor")
+    assert "not set" not in done.stdout, done.stdout

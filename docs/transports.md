@@ -133,12 +133,21 @@ targets:
     # listen_port: 8766
     # usd_per_minute: 0.014         # for the estimate only; check your Twilio rates
     # account_sid_env: TWILIO_ACCOUNT_SID
+    # api_key_env: TWILIO_API_KEY
+    # api_secret_env: TWILIO_API_SECRET
     # auth_token_env: TWILIO_AUTH_TOKEN
 ```
 
 ```bash
-export TWILIO_ACCOUNT_SID=... TWILIO_AUTH_TOKEN=...   # from the Twilio console
+# Recommended: an API key (Twilio console, Account → API keys & tokens). It can be
+# revoked on its own without changing the account's auth token.
+export TWILIO_ACCOUNT_SID=AC... TWILIO_API_KEY=SK... TWILIO_API_SECRET=...
+# Or the account's auth token:
+export TWILIO_ACCOUNT_SID=AC... TWILIO_AUTH_TOKEN=...
 ```
+
+When `TWILIO_API_KEY` is set, Callback signs in with the key and its secret and does not
+use the auth token. The account SID is needed either way: it is part of every request.
 
 For each call Callback serves a WebSocket on `127.0.0.1:<listen_port>`, then asks
 Twilio's REST API to call `to_number` with a `<Connect><Stream>` instruction pointing

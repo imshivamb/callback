@@ -29,7 +29,12 @@ def build_transport(target: TargetConfig) -> Transport:
 
         return PhoneTransport(
             TwilioMediaStream(),
-            TwilioDialer(target.account_sid_env, target.auth_token_env),
+            TwilioDialer(
+                target.account_sid_env,
+                target.auth_token_env,
+                api_key_env=target.api_key_env,
+                api_secret_env=target.api_secret_env,
+            ),
             to_number=target.to_number,
             from_number=target.from_number,
             public_url=target.public_url,
