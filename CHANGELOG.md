@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-11)
 
-Phone calls. Tested against a simulated Twilio on one machine
+Phone calls, a check that the agent said what it saved, and replay that says where a
+call changed. Phone calls are tested against a simulated Twilio on one machine
 (`scripts/simulated_twilio.py`); no call has gone through real Twilio yet.
 
 ### Added
@@ -127,7 +128,7 @@ Fixes for problems found by a 100-call run against the bundled reference agents
   improvises, the scenario cannot know in advance which time it will pick, so the
   end-state check accepts a range; an agent that confirms 7:30 PM on the call and
   saves 8:30 PM passes it. A check comparing what the agent confirmed on the call
-  with what it saved is planned. (Fixed in the next release: `said_as_saved`.)
+  with what it saved is planned. (Fixed in 0.2.0: `said_as_saved`.)
 
 ## 0.1.0 (2026-09-29)
 

@@ -18,7 +18,7 @@ this sentence the agent took 3.62 s to reply (Callback's default: 1.5 s). It is 
 sentence: the median over all hosted replies was 2.47 s. You can hear the cut-in and other
 moments in [moments to hear](https://imshivamb.github.io/callback/livekit-starter/listen.html).*
 
-**Status:** Early release (0.1.2 on PyPI as `callback-voice`). Feedback welcome.
+**Status:** Early release (0.2.0 on PyPI as `callback-voice`). Feedback welcome.
 **See it:** [reports and recordings](https://imshivamb.github.io/callback/) ·
 [what I found testing LiveKit's starter agent](RESULTS.md)
 
