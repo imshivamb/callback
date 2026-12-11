@@ -85,8 +85,10 @@ jobs:
           python-version: "3.12"
       - name: Download the upload from TestPyPI
         run: |
-          for i in $(seq 1 20); do
-            python -m pip download --no-deps --dest wheel \
+          # Up to 15 minutes: the index pip reads goes through a CDN and can lag the
+          # upload by several minutes on some edges.
+          for i in $(seq 1 60); do
+            python -m pip download --no-deps --no-cache-dir --dest wheel \
               --index-url https://test.pypi.org/simple/ \
               "callback-voice==${{ needs.build.outputs.version }}" && break
             sleep 15  # a new upload takes a moment to appear in the index

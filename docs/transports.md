@@ -166,7 +166,10 @@ call id is passed as the stream parameter `callback_call_id`.
 - **Narrowband audio.** Phone audio is 8 kHz, so speech recognition on both sides works
   with less detail than over a WebSocket at 16 kHz, and the phone network adds its own
   delay to every reply and every stop. Set limits for what your callers hear.
-- **Trial accounts** can only call numbers verified in the Twilio console.
+- **Trial accounts** can only call numbers verified in the Twilio console. Twilio's newer
+  trials ("free units") do not include a phone number of your own ("Upgrade to unlock"),
+  and the number on the console's "Try out Voice" page is a shared demo number that
+  cannot be pointed at an agent, so a phone target needs an upgraded account.
 - **End-state checks (`expect.state`).** The phone network does not carry Callback's
   call id to the number called, so the agent's system cannot look the call up by
   `call_id`. For a phone target Callback adds what that system can see to the webhook

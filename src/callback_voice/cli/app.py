@@ -32,7 +32,7 @@ EXIT_ERROR = 2
 
 app = typer.Typer(
     name="callback",
-    help="Chaos testing for voice agents. Real calls, real audio, one exit code.",
+    help="Chaos testing for voice agents: simulated callers, real audio, an HTML report, seeded replay and one exit code.",
     no_args_is_help=True,
     add_completion=False,
     rich_markup_mode="rich",
