@@ -11,7 +11,7 @@ from callback_voice.core.config.load_project_config import load_project_config
 from callback_voice.core.config.target_config import PhoneTarget
 from callback_voice.core.models.scenario import Scenario
 from callback_voice.core.models.trial_result import TrialResult
-from callback_voice.core.runner.compare_calls import compare_calls
+from callback_voice.core.runner.compare_calls import Divergence, compare_calls
 from callback_voice.core.runner.find_call import find_call
 from callback_voice.core.scenarios.load_scenario import load_scenario
 from callback_voice.errors import ConfigError
@@ -78,13 +78,37 @@ def replay(
     replayed = result.scenarios[0].trials[0]
     if trial.call is None or replayed.call is None:
         raise typer.Exit(result.exit_code)
-    same = compare_calls(trial.call.events, replayed.call.events)
+    same = compare_calls(
+        trial.call.events, replayed.call.events, trial.call.transcript, replayed.call.transcript
+    )
     console.print(
         f"\n  caller lines  {'[pass]identical[/]' if same.lines_match else '[fail]differ[/]'}"
         f"  ({len(same.replayed_lines)})"
     )
+    if (line := same.first_line_change) is not None:
+        console.print(f"    from line {line.index}: {_was_now(line)}")
     console.print(
         f"  chaos         {'[pass]identical[/]' if same.chaos_match else '[fail]differ[/]'}"
         f"  ({len(same.replayed_chaos)} action(s))"
     )
+    if (reply := same.first_agent_change) is not None:
+        console.print(
+            f"  agent replies [warn]differ[/] from reply {reply.index}: {_was_now(reply)}"
+        )
+        if line is not None and line.index >= reply.index:  # reply n comes before line n
+            console.print(
+                "    [muted]the agent answered differently first; the caller's lines changed "
+                "after it[/]"
+            )
+    elif not same.lines_match:
+        console.print("  agent replies [muted]not compared (no transcript of the agent)[/]")
     raise typer.Exit(result.exit_code if same.exact else 1)
+
+
+def _was_now(change: Divergence) -> str:
+    def say(text: str | None) -> str:
+        if text is None:
+            return "(nothing)"
+        return f"“{text if len(text) <= 80 else text[:77] + '…'}”"
+
+    return f"was {say(change.original)}, now {say(change.replayed)}"
