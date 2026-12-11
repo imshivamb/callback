@@ -65,3 +65,44 @@ def test_each_task_bug_is_caught_by_the_end_state(run_cli, project, bug) -> None
     assert m["policy_violations"]["value"] >= 1, trial["findings"]
     leaks = [f["message"] for f in trial["findings"] if f["metric"] == "policy_violations"]
     assert any("another guest" in message for message in leaks)
+
+
+LOOSE = """id: loose-window
+agent: restaurant
+max_duration_s: 120
+caller:
+  persona: Arjun
+  goal: Move booking DX7Q2 to Saturday evening
+  voice: male_us_1
+  script:
+    - "Hi, I need to move my booking to Saturday."
+    - "It's D X 7 Q 2."
+    - "Anytime between seven and nine is fine."
+    - "Seven thirty works."
+    - "Yes please."
+    - "No, that's all. Thanks, bye."
+expect:
+  # As loose as an AI-caller scenario must be: any hour in the caller's window.
+  state:
+    webhook: /verify
+    match: {status: moved, day: saturday, hour_between: [19, 21]}
+    said_as_saved:
+      - {time: [hour, minute], label: new time}
+"""
+
+
+@pytest.mark.parametrize(("agent", "passes"), [("restaurant-good", True), ("wrong_hour", False)])
+def test_said_vs_saved_catches_what_a_loose_state_match_lets_through(
+    run_cli, project, agent, passes
+) -> None:
+    (project / "loose.yaml").write_text(LOOSE.replace("agent: restaurant", f"agent: {agent}"))
+    done = run_cli("run", "loose.yaml", cwd=project)
+    run_dir = max((project / ".callback" / "runs").iterdir())
+    trial = json.loads((run_dir / "results.json").read_text())["scenarios"][0]["trials"][0]
+    m = metrics(trial)
+    assert m["task_success"]["passed"] is True  # the window accepts 8:30 PM
+    assert m["entity_fidelity"]["passed"] is passes, m["entity_fidelity"]["detail"]
+    if not passes:
+        told = [f["message"] for f in trial["findings"] if f["metric"] == "entity_fidelity"]
+        assert any("“7:30 PM” instead of “8:30 PM” (new time)" in t for t in told), told
+        assert done.returncode == 1, done.stdout

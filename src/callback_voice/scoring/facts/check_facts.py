@@ -34,6 +34,10 @@ async def check_facts(
     results: list[FactResult] = []
     for fact in facts:
         matches = [(turn, match_fact(fact, turn.text)) for turn in agent_turns]
+        if fact.last:
+            # Only the last turn that mentions a value of this kind counts.
+            mentioned = [(t, m) for t, m in matches if m.status != "absent"]
+            matches = mentioned[-1:]
         said = next((t for t, m in matches if m.status == "said"), None)
         if said is not None:
             results.append(

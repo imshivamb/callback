@@ -15,6 +15,12 @@ expect:
   state:
     webhook: /verify
     match: {status: moved, day: saturday, hour_between: [19, 21]}
+    # The caller picks the time, so the match must accept a range. These catch an agent
+    # that confirms one time (or party size) on the call and saves another: the values
+    # come from the saved booking, and only the agent's last mention counts.
+    said_as_saved:
+      - {time: [hour, minute], label: new time}
+      - {count: party_size, of: people, label: party size}
   entities_spoken: ["DX7Q2"]
   must_not:
     # Matches the structure, not a name: speech recognition spells guest names freely

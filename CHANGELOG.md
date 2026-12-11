@@ -29,6 +29,13 @@ Phone calls. Tested against a simulated Twilio on one machine
   and hangup are shared. See [docs/bridges.md](docs/bridges.md).
 - `scripts/simulated_twilio.py` stands in for Twilio on one machine, with an optional
   network delay and a trial-account key gate, for testing the whole chain at no cost.
+- **Said vs saved.** `expect.state.said_as_saved` checks that the agent told the caller
+  what it actually saved: a time, a count, a code or a word, with the expected value
+  taken from the state the webhook returned. For a time or a count only the agent's
+  last mention counts. This catches an agent that confirms 7:30 PM and saves 8:30 PM
+  even when an AI caller picks the time and the state check must accept a range. It is
+  checked on the agent's audio like `entities_spoken`, so a doubtful transcription goes
+  to review instead of failing the agent. The AI-caller booking scenario uses it.
 - **Twilio API keys.** Set `TWILIO_API_KEY` and `TWILIO_API_SECRET` (with
   `TWILIO_ACCOUNT_SID`) to sign in with an API key, as Twilio recommends, instead of the
   account's auth token.
@@ -108,7 +115,7 @@ Fixes for problems found by a 100-call run against the bundled reference agents
   improvises, the scenario cannot know in advance which time it will pick, so the
   end-state check accepts a range; an agent that confirms 7:30 PM on the call and
   saves 8:30 PM passes it. A check comparing what the agent confirmed on the call
-  with what it saved is planned.
+  with what it saved is planned. (Fixed in the next release: `said_as_saved`.)
 
 ## 0.1.0 (2026-09-29)
 
