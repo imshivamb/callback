@@ -279,7 +279,10 @@ uv run callback replay backchannel--t1          # call id from results.json / th
 
 It re-runs that call with the same seed, the same recorded caller and the same
 chaos decisions, then prints whether caller lines and chaos actions were
-identical. Exit 0 means it reproduced.
+identical. Exit 0 means it reproduced. If it did not, it prints the first caller line
+and the first agent reply that differ, and says when the agent answered differently
+first: replay makes the caller exact, not the agent, so an agent that mishears a line
+this time shows up there.
 
 ## 5. Did the agent do the job? (end state, entities, judge)
 
@@ -301,6 +304,31 @@ transcribing the agent after the call.
 
 To see a task failure: copy the scenario and set `match: {hour: 20}`; the run fails
 with "hour is 19, expected 20".
+
+#### Said vs saved
+
+When an AI caller picks the time in its own words, `match` can only accept a range
+(`hour_between: [19, 21]`), and an agent that confirms 7:30 PM but saves 8:30 PM would
+pass. `said_as_saved` closes that gap: it takes values from the state the webhook
+returned and checks that the agent said them on the call.
+
+```yaml
+expect:
+  state:
+    webhook: /verify
+    match: {status: moved, day: saturday, hour_between: [19, 21]}
+    said_as_saved:
+      - {time: [hour, minute], label: new time}     # 24-hour hour; minute optional
+      - {count: party_size, of: people, label: party size}
+      # also {code: <field>} and {text: <field>}
+```
+
+For a time or a count only the agent's *last* mention counts, because that is what the
+caller was left believing: "I have 8:30 or 7:30 ... booked for 7:30" with 8:30 saved
+fails. The result is part of `entity_fidelity` ("The agent said “7:30 PM” instead of
+“8:30 PM” (new time)"), checked on the agent's audio the same careful way, so a
+doubtful transcription goes to review. If the state lacks a field (the agent saved
+nothing), the check is skipped with a warning and `match` reports the failure.
 
 The judge is optional. To turn it on, uncomment `judge:` under `providers:` in
 `callback.yaml` (Gemini free tier, needs `GEMINI_API_KEY`). Its scores never fail a run.

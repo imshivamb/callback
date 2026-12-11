@@ -15,9 +15,9 @@ def run_plan(estimate: CostEstimate, llm_name: str, judge_name: str | None, mode
     if not uses:
         cost = "no LLM calls"
     elif estimate.phone_calls and estimate.usd > 0:
-        cost = f"{', '.join(uses)} · ≈ ${estimate.usd:.2f} in all"
+        cost = f"{', '.join(uses)} · {_spend(estimate)} in all"
     elif estimate.usd > 0:
-        cost = f"{', '.join(uses)} ≈ ${estimate.usd:.2f}"
+        cost = f"{', '.join(uses)} {_spend(estimate)}"
     else:
         cost = f"{', '.join(uses)} · $0 (free tier)"
     return Text.assemble(
@@ -25,3 +25,10 @@ def run_plan(estimate: CostEstimate, llm_name: str, judge_name: str | None, mode
         (f"{estimate.calls} call(s)", "bold"),
         (f" · up to {estimate.max_minutes:g} min · {cost} · caller {mode}", "muted"),
     )
+
+
+def _spend(estimate: CostEstimate) -> str:
+    """Typical spend, with the upper bound the cost cap is checked against."""
+    if estimate.typical_usd >= estimate.usd:
+        return f"≈ ${estimate.usd:.2f}"
+    return f"≈ ${estimate.typical_usd:.2f} (at most ${estimate.usd:.2f})"

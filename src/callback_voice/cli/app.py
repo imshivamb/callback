@@ -4,6 +4,7 @@ Exit codes are a contract with CI: 0 pass, 1 threshold or regression failure,
 2 configuration or runtime error.
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -32,7 +33,7 @@ EXIT_ERROR = 2
 
 app = typer.Typer(
     name="callback",
-    help="Chaos testing for voice agents. Real calls, real audio, one exit code.",
+    help="Chaos testing for voice agents: simulated callers, real audio, an HTML report, seeded replay and one exit code.",
     no_args_is_help=True,
     add_completion=False,
     rich_markup_mode="rich",
@@ -60,6 +61,29 @@ def _root(
 
 def main() -> None:
     """Console-script entry point."""
+    try:
+        _main()
+    except SystemExit as done:
+        _exit(done.code)
+
+
+def _exit(code: object) -> None:
+    """Exit with ``code``. With the LiveKit SDK loaded, skip native teardown.
+
+    The SDK's native side can abort while the interpreter shuts down ("recursive_mutex
+    lock failed", SIGABRT), after the run finished and wrote its results; the process
+    would then exit -6 instead of the run's code (seen on macOS 27 with livekit 1.1.20).
+    Everything Callback writes is closed by this point, so flush and leave directly.
+    """
+    status = code if isinstance(code, int) else (0 if code is None else EXIT_ERROR)
+    if "livekit.rtc" in sys.modules:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(status)
+    sys.exit(status)
+
+
+def _main() -> None:
     load_dotenv(Path.cwd())
     try:
         # Outside standalone mode Click *returns* the code of `typer.Exit(n)` instead of

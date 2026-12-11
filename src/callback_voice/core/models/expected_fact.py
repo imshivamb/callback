@@ -20,6 +20,9 @@ class ExpectedFact(StrictModel):
     value: str
     of: str = "people"
     label: str | None = None
+    last: bool = False
+    """Check only the agent's last mention of a value of this kind (time, count, code):
+    a correct value said early and a different one confirmed later is wrong."""
 
     @model_validator(mode="before")
     @classmethod

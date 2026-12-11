@@ -12,6 +12,7 @@ from callback_voice.providers.llm.base import ChatModel
 from callback_voice.providers.stt.base import SpeechToText
 from callback_voice.providers.vad.base import VoiceActivityModel
 from callback_voice.scoring.facts.check_facts import check_facts
+from callback_voice.scoring.facts.saved_facts import saved_facts
 from callback_voice.scoring.judge.judge_call import judge_call
 from callback_voice.scoring.load_call_audio import load_call_audio
 from callback_voice.scoring.metrics.entity_fidelity import entity_fidelity
@@ -52,13 +53,20 @@ async def evaluate_call(
     """
     timing = score_call(call_dir, expect.thresholds, vad)
     unanswered = any(f.metric == "unanswered_turns" for f in timing.findings)
-    needs_words = bool(expect.entities_spoken or expect.must_not or judge is not None or unanswered)
+    # Said vs saved: facts whose expected values come from the state the agent saved.
+    from_state, state_gaps = (
+        saved_facts(expect.state.said_as_saved, state.observed)
+        if expect.state is not None and state is not None
+        else ((), [])
+    )
+    expected = (*expect.entities_spoken, *from_state)
+    needs_words = bool(expected or expect.must_not or judge is not None or unanswered)
     agent_audio = load_call_audio(call_dir).agent
     transcript: list[Turn] = []
     if stt is not None and needs_words:
         transcript = await build_transcript(timing.timeline, agent_audio, stt, language)
     facts = (
-        await check_facts(expect.entities_spoken, transcript, agent_audio, careful_stt, language)
+        await check_facts(expected, transcript, agent_audio, careful_stt, language)
         if transcript
         else []
     )
@@ -107,8 +115,17 @@ async def evaluate_call(
                 detail=f"{len(unchecked)} plain-English rule(s) not checked: {why}",
             )
         )
+    gaps = [
+        Finding(
+            metric="entity_fidelity",
+            t_s=timing.timeline.duration_s,
+            severity="warn",
+            message=f"Said vs saved not checked: {gap}.",
+        )
+        for gap in state_gaps
+    ]
     findings = sorted(
-        [*timing_findings, *(f for r in results for f in r.findings)], key=lambda f: f.t_s
+        [*timing_findings, *(f for r in results for f in r.findings), *gaps], key=lambda f: f.t_s
     )
     speech = speech_turns(timing.timeline, transcript)
     return CallEvaluation(metrics, findings, transcript, review, speech)

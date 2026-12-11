@@ -83,7 +83,9 @@ expect:
 
 - Without `script`, an AI caller improvises from `persona` and `goal` (Gemini free tier
   with `GEMINI_API_KEY`, or `--local` with Ollama). Its lines are recorded and replayed
-  on later runs, so reruns cost nothing.
+  on later runs, so reruns cost nothing. With an AI caller `match` must accept a range
+  (`hour_between: [19, 21]`); add `said_as_saved: [{time: [hour, minute]}]` under
+  `state` to check the agent told the caller what it actually saved.
 - Other chaos events: `silence`, `packet_loss`, `jitter`, `change_mind`,
   `repeat_request`, `ask_for_human`, `dtmf`, `rate_change`. Options for each are in
   `src/callback_voice/chaos/params/` of the package.

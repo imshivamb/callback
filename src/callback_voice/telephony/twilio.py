@@ -67,7 +67,11 @@ def stream_twiml(stream_url: str, parameters: dict[str, str] | None = None) -> s
 
 
 class TwilioDialer(PhoneDialer):
-    """Places calls with Twilio's REST API. Twilio bills per started minute."""
+    """Places calls with Twilio's REST API. Twilio bills per started minute.
+
+    Signs in with an API key and secret when the key is set, otherwise with the
+    account's auth token. The account SID is always needed: it is in every URL.
+    """
 
     name = "twilio"
 
@@ -76,10 +80,13 @@ class TwilioDialer(PhoneDialer):
         account_sid_env: str = "TWILIO_ACCOUNT_SID",
         auth_token_env: str = "TWILIO_AUTH_TOKEN",
         *,
+        api_key_env: str = "TWILIO_API_KEY",
+        api_secret_env: str = "TWILIO_API_SECRET",
         http: httpx.AsyncClient | None = None,
         api_base: str | None = None,
     ) -> None:
-        self._envs = (account_sid_env, auth_token_env)
+        self._sid_env, self._token_env = account_sid_env, auth_token_env
+        self._key_envs = (api_key_env, api_secret_env)
         self._http = http
         self._owns_http = http is None
         self._api_base = (api_base or os.environ.get(API_BASE_ENV) or TWILIO_API).rstrip("/")
@@ -90,14 +97,14 @@ class TwilioDialer(PhoneDialer):
     async def place_call(
         self, to_number: str, from_number: str, stream_url: str, call_id: str
     ) -> str:
-        auth = self._auth()
+        sid, auth = self._auth()
         data = {
             "To": to_number,
             "From": from_number,
             "Twiml": stream_twiml(stream_url, {"callback_call_id": call_id}),
         }
         try:
-            response = await self._client().post(self._calls_url(auth[0]), data=data, auth=auth)
+            response = await self._client().post(self._calls_url(sid), data=data, auth=auth)
         except httpx.HTTPError as exc:
             raise TransportError(f"cannot reach Twilio: {exc}") from exc
         if response.status_code >= 400:
@@ -112,10 +119,10 @@ class TwilioDialer(PhoneDialer):
         return str(response.json()["sid"])
 
     async def end_call(self, call_ref: str) -> None:
-        auth = self._auth()
+        sid, auth = self._auth()
         with contextlib.suppress(httpx.HTTPError):
             await self._client().post(
-                self._calls_url(auth[0], call_ref), data={"Status": "completed"}, auth=auth
+                self._calls_url(sid, call_ref), data={"Status": "completed"}, auth=auth
             )
 
     async def close(self) -> None:
@@ -127,15 +134,22 @@ class TwilioDialer(PhoneDialer):
             self._http = httpx.AsyncClient(timeout=15.0)
         return self._http
 
-    def _auth(self) -> tuple[str, str]:
-        values = [os.environ.get(name, "") for name in self._envs]
-        missing = [name for name, value in zip(self._envs, values, strict=True) if not value]
+    def _auth(self) -> tuple[str, tuple[str, str]]:
+        """The account SID, and the (user, password) pair for HTTP basic auth."""
+        key_env, secret_env = self._key_envs
+        use_key = bool(os.environ.get(key_env))
+        envs = [self._sid_env, *((key_env, secret_env) if use_key else (self._token_env,))]
+        values = [os.environ.get(name, "") for name in envs]
+        missing = [name for name, value in zip(envs, values, strict=True) if not value]
         if missing:
             raise TransportError(
                 f"phone calls need {' and '.join(missing)} set",
-                hint="copy them from the Twilio console; Callback reads them only from the environment",
+                hint=f"copy them from the Twilio console (or set {key_env} and {secret_env} "
+                "to use an API key); Callback reads them only from the environment",
             )
-        return values[0], values[1]
+        sid, *secret = values
+        user, password = secret if len(secret) == 2 else (sid, secret[0])
+        return sid, (user, password)
 
     def _calls_url(self, account_sid: str, call_ref: str | None = None) -> str:
         base = f"{self._api_base}/Accounts/{account_sid}/Calls"
