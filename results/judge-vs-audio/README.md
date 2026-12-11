@@ -95,11 +95,12 @@ Their numbers against Callback's, in seconds:
 
 ## Reproduce
 
-The recordings are not in this repository (about 3 MB each); they are in the archive of
-run `20261003-042733`. With them:
+The five recordings are in [`recordings/`](recordings), as lossless FLAC (stereo, 16 kHz:
+caller left, agent right). The script decodes them back to the exact WAV bytes the
+judges were sent, so you can listen to each call and run it again:
 
 ```bash
-uv run python results/judge-vs-audio/judge_calls.py --calls-dir <run>/calls \
+uv run python results/judge-vs-audio/judge_calls.py \
     --model gemini-4-hydrogen --model gemini-3.8-flash      # needs GEMINI_API_KEY
 python results/judge-vs-audio/summarize.py                  # prints the numbers above
 ```
@@ -108,5 +109,6 @@ python results/judge-vs-audio/summarize.py                  # prints the numbers
 |---|---|
 | `judge_calls.py` | Builds the four views and asks each judge |
 | `judge-gemini-4-hydrogen.json`, `judge-gemini-3.8-flash.json` | Every request's input (for text views), raw answer, parsed answer and token use |
+| `recordings/barge-in--t1.flac` ... `t5.flac` | The five calls (lossless; about 0.75 MB each) |
 | `cut-in-labels.json` | My reading: which runs named the cut-in, quoted |
 | `summarize.py` | Prints every number on this page |
