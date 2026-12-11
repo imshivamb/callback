@@ -36,6 +36,14 @@ Phone calls. Tested against a simulated Twilio on one machine
   even when an AI caller picks the time and the state check must accept a range. It is
   checked on the agent's audio like `entities_spoken`, so a doubtful transcription goes
   to review instead of failing the agent. The AI-caller booking scenario uses it.
+- **Replay says where a call changed.** When a replayed call does not reproduce,
+  `callback replay` prints the first caller line that differs and the first agent reply
+  that differs (compared word by word), and says when the agent answered differently
+  first. Replay makes the caller exact, not the agent: an agent that mishears a line it
+  heard right before shows up here instead of as an unexplained difference.
+- **The cost line shows a typical figure.** Before a run, Callback prints what calls
+  like the measured ones cost next to the upper bound (for example "≈ $0.02 (at most
+  $0.12)"). The cost cap still checks the upper bound.
 - **Twilio API keys.** Set `TWILIO_API_KEY` and `TWILIO_API_SECRET` (with
   `TWILIO_ACCOUNT_SID`) to sign in with an API key, as Twilio recommends, instead of the
   account's auth token.

@@ -279,7 +279,10 @@ uv run callback replay backchannel--t1          # call id from results.json / th
 
 It re-runs that call with the same seed, the same recorded caller and the same
 chaos decisions, then prints whether caller lines and chaos actions were
-identical. Exit 0 means it reproduced.
+identical. Exit 0 means it reproduced. If it did not, it prints the first caller line
+and the first agent reply that differ, and says when the agent answered differently
+first: replay makes the caller exact, not the agent, so an agent that mishears a line
+this time shows up there.
 
 ## 5. Did the agent do the job? (end state, entities, judge)
 
