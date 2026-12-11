@@ -200,4 +200,5 @@ def test_doctor_accepts_an_api_key_without_an_auth_token(
     monkeypatch.setenv("TWILIO_API_SECRET", "key-secret")
     write("callback.yaml", PHONE_CONFIG.format(concurrency=1, cap=1.0))
     done = run_cli("doctor")
-    assert "not set" not in done.stdout, done.stdout
+    phone = next(line for line in done.stdout.splitlines() if "twilio +1555" in line)
+    assert "credentials set" in phone, done.stdout
