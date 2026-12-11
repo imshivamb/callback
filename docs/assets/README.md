@@ -12,7 +12,7 @@ matter.
 | `good-false-yield-amen-before-fix.mp3` | The call in the figure. Listen for the "mm-hmm" at 2.1 s and the agent going quiet. |
 | `good-same-seed-after-fix.mp3` | The same call, same seed, after the agent was fixed: it talks straight through the "mm-hmm". |
 | `buggy-false-yield.mp3` | The buggy agent stops dead 0.1 s after "mm-hmm" (2.1 s), and again after "okay" (9.8 s). |
-| `buggy-barge-in-talks-over.mp3` | The caller cuts in at 4.4 s: "Sorry, it's for Saturday evening." The buggy agent keeps talking over them for 1.2 s before it stops. A well-behaved agent stops within about half a second. |
+| `buggy-barge-in-talks-over.mp3` | The caller cuts in at 4.4 s: "Sorry, it's for Saturday evening." The buggy agent keeps talking over them for 1.9 s before it stops. A well-behaved agent stops within about half a second. |
 
 The figure was drawn from the full recording of the first call; the clips were cut from
 the full recordings with `soundfile`.
