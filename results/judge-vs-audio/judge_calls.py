@@ -12,10 +12,10 @@ Each call goes to each judge four ways, each repeated:
            seconds did the agent keep talking? Compared number to number with Callback.
 
 The rubric names interruptions and talking over the caller, so the judge is told what
-to look for. Transcripts come from the committed results; recordings from the run's
-archive (pass --calls-dir).
+to look for. Transcripts come from the committed results; recordings from recordings/
+(lossless FLAC; decoded back to the exact WAV bytes of the original recordings).
 
-    uv run python results/judge-vs-audio/judge_calls.py --calls-dir <run>/calls \
+    uv run python results/judge-vs-audio/judge_calls.py \
         --model gemini-4-hydrogen --model gemini-3.8-flash
 
 Needs GEMINI_API_KEY (read from .env). Writes judge-<model>.json next to this file.
@@ -24,6 +24,7 @@ Needs GEMINI_API_KEY (read from .env). Writes judge-<model>.json next to this fi
 import argparse
 import asyncio
 import base64
+import io
 import json
 import os
 import re
@@ -31,10 +32,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
+import soundfile as sf
 
 from callback_voice.core.config.load_dotenv import load_dotenv
 
 HERE = Path(__file__).parent
+RECORDINGS = HERE / "recordings"
 SOURCE = HERE.parent / "livekit-starter-2026-10-03" / "results-local.json"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 METRICS = ("time_to_yield_p95_s", "talk_over_ratio", "unanswered_turns", "folded_turns")
@@ -104,6 +107,14 @@ def messages(view: str, call: dict, wav_b64: str) -> list[dict]:
     return [{"role": "user", "content": [{"type": "text", "text": MEASURE}, audio]}]
 
 
+def wav_bytes(flac: Path) -> bytes:
+    """The recording as 16-bit WAV, byte for byte the file Callback wrote."""
+    data, rate = sf.read(flac, dtype="int16")
+    buffer = io.BytesIO()
+    sf.write(buffer, data, rate, format="WAV", subtype="PCM_16")
+    return buffer.getvalue()
+
+
 def parse(text: str) -> dict | None:
     match = re.search(r"\{.*\}", text, re.DOTALL)
     try:
@@ -130,7 +141,7 @@ async def ask(client: httpx.AsyncClient, model: str, msgs: list[dict]) -> dict:
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--calls-dir", type=Path, required=True)
+    parser.add_argument("--recordings", type=Path, default=RECORDINGS)
     parser.add_argument("--model", action="append", required=True)
     parser.add_argument("--repeats", type=int, default=3)
     args = parser.parse_args()
@@ -143,8 +154,8 @@ async def main() -> None:
         for model in args.model:
             rows = []
             for trial in calls:
-                wav = args.calls_dir / trial["call_id"] / "call.wav"
-                wav_b64 = base64.b64encode(wav.read_bytes()).decode()
+                wav = wav_bytes(args.recordings / f"{trial['call_id']}.flac")
+                wav_b64 = base64.b64encode(wav).decode()
                 measured = {m["name"]: m["value"] for m in trial["metrics"] if m["name"] in METRICS}
                 row = {"call_id": trial["call_id"], "measured_from_audio": measured, "judge": {}}
                 for view in VIEWS:
@@ -157,7 +168,7 @@ async def main() -> None:
             out = {
                 "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
                 "source": str(SOURCE.relative_to(HERE.parent.parent)),
-                "recordings": f"{run['run_id']}/calls/<call_id>/call.wav (stereo, 16 kHz)",
+                "recordings": f"recordings/<call_id>.flac, from run {run['run_id']} (stereo, 16 kHz)",
                 "judge_model": model,
                 "endpoint": ENDPOINT,
                 "temperature": 0.0,
