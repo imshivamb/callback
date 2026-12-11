@@ -169,11 +169,11 @@ The chaos suite against both example agents, from the quickstart above
 
 | Scenario | What goes wrong | Limit | Good agent | Buggy agent |
 |---|---|---|---|---|
-| `barge-in` | The caller cuts in mid-sentence | stops within 0.6 s | 0.53 s | 1.16 s ([listen](docs/assets/buggy-barge-in-talks-over.mp3)) |
+| `barge-in` | The caller cuts in mid-sentence | stops within 0.6 s | 0.53 s | 1.87 s ([listen](docs/assets/buggy-barge-in-talks-over.mp3)) |
 | `backchannel` | The caller says "mm-hmm" and "okay" while the agent talks | 0 stops | 0 | 6 ([listen](docs/assets/buggy-false-yield.mp3)) |
-| `silent-caller` | The caller goes quiet for 12 s | checks in within 8 s | 5.25 s | never |
+| `silent-caller` | The caller goes quiet for 12 s | checks in within 8 s | 5.06 s | never |
 | `rough-line` | Street noise, dropped and delayed audio | completes | completes | completes |
-| all four | Time to answer, 95th percentile | 1.5 s | 0.90–0.98 s | 2.21–2.35 s |
+| all four | Time to answer, 95th percentile | 1.5 s | 0.64–0.69 s | 1.95–2.01 s |
 
 ![A caller says "mm-hmm" and the agent stops talking mid-sentence](docs/assets/false-yield-mm-hmm.png)
 
