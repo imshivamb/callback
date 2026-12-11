@@ -1,6 +1,6 @@
 [project]
 name = "callback-voice"
-version = "0.1.2"
+version = "0.2.0"
 description = "Chaos testing for voice agents: simulated callers, real audio, an HTML report, seeded replay and one exit code."
 dynamic = ["readme"]
 license = "Apache-2.0"
