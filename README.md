@@ -3,6 +3,14 @@
 Callback phones your voice agent with simulated callers, deliberately makes the call
 messy, and measures what happened from the recorded audio.
 
+- **Measured from the recording.** Both sides of the call on one clock: reply delay,
+  how fast the agent stops when cut off, talk-over. Not the agent's own logs, not a
+  transcript.
+- **Exact replay.** Every caller line and every disturbance is seeded, so a failing call
+  runs again the same way.
+- **Local and free.** No per-minute bill, no keys for scripted callers, and an exit code
+  for CI: 0 pass, 1 fail, 2 could not run.
+
 ![A caller finishes a sentence and the agent takes 3.62 s to reply](docs/assets/callback-reply-delay.gif)
 
 *A real test call against LiveKit's agent-starter-python, unmodified, default models. On
@@ -25,6 +33,21 @@ callback demo
 Needs Python 3.12 or newer. `callback demo` needs no keys: it calls a bundled agent with
 planted bugs, makes the caller interrupt it, and opens the report. `callback doctor`
 checks your setup first if you want to.
+
+## Use it from a coding agent
+
+[`skills/callback/SKILL.md`](skills/callback/SKILL.md) teaches a coding agent how to
+set Callback up, point it at your agent, write scenarios, run them and read the
+results. For Claude Code, put it in your project:
+
+```bash
+mkdir -p .claude/skills/callback
+curl -fsSL https://raw.githubusercontent.com/imshivamb/callback/main/skills/callback/SKILL.md \
+  -o .claude/skills/callback/SKILL.md
+```
+
+Then ask, for example, "test my voice agent with Callback". Other coding agents can read
+the same file.
 
 ## Why
 

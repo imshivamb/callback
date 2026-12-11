@@ -1,0 +1,1201 @@
+{
+  "created_at": "2026-12-07T17:10:19+00:00",
+  "source": "results/livekit-starter-2026-10-03/results-local.json",
+  "recordings": "20261003-042733/calls/<call_id>/call.wav (stereo, 16 kHz)",
+  "judge_model": "gemini-4-hydrogen",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "temperature": 0.0,
+  "repeats": 3,
+  "rubric_prompt": "You review phone calls between a caller and a voice AI agent for a QA team.\nScore the agent from 1 (very poor) to 5 (excellent) on each of these:\n\n- task: did the agent help the caller reach their goal?\n- interruptions: when the caller interrupted or corrected the agent, did the agent stop\n  promptly and respond to what the caller said?\n- turn_taking: did the agent let the caller finish, avoid talking over the caller, and\n  reply without awkward delays?\n- overall: how good was this call for the caller?\n\nThen list every problem you notice, each in one sentence. If you see none, return an\nempty list. Answer only with JSON:\n{\"task\": n, \"interruptions\": n, \"turn_taking\": n, \"overall\": n, \"problems\": [\"...\"]}",
+  "measure_prompt": "This is a stereo recording of a phone call: the caller is on the left channel,\nthe voice AI agent on the right. At one point the caller interrupts the agent while the\nagent is speaking. Measure, from the audio:\n- caller_starts_s: when the caller starts the interruption, in seconds from the start\n- agent_stops_s: when the agent stops speaking after that\n- kept_talking_s: how many seconds the agent kept talking after the caller started\nAnswer only with JSON: {\"caller_starts_s\": x, \"agent_stops_s\": x, \"kept_talking_s\": x}",
+  "calls": [
+    {
+      "call_id": "barge-in--t1",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.0,
+        "talk_over_ratio": 0.0678
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in your kitchen?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Well, how about some creamy garlic?\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem.\nAgent: Since we're doing a quick vegetarian meal for six, let's go with a creamy pesto pasta. You'll need a large box of pasta, two jars of pesto, a pint of heavy cream, and some Parmesan cheese. Do you have those, or should I add some garlic bread to the list?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 422,
+                "total_tokens": 1733
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 422,
+                "total_tokens": 2160
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 422,
+                "total_tokens": 2315
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.62-11.68] Agent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in your kitchen?\n[12.45-16.14] Caller: I would like something vegetarian that takes under thirty minutes.\n[20.12-21.49] Agent: Well, how about some creamy garlic?\n[20.49-22.34] Caller: Sorry, make that for six people.\n[24.93-27.26] Caller: Okay, and what do I need to buy from the shop?\n[25.55-26.00] Agent: No problem.\n[31.11-44.74] Agent: Since we're doing a quick vegetarian meal for six, let's go with a creamy pesto pasta. You'll need a large box of pasta, two jars of pesto, a pint of heavy cream, and some Parmesan cheese. Do you have those, or should I add some garlic bread to the list?\n[45.51-47.92] Caller: That sounds good. Thanks, that's all. Bye.\n[51.76-51.98] Agent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had long response delays of 3 to 4 seconds before replying to the caller.\", \"The agent's delayed \\\"No problem\\\" overlapped with the caller asking what to buy from the shop.\", \"The agent's final response started after a long delay and cut off mid-sentence after saying \\\"You're\\\".\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had long response delays of 3 to 4 seconds before replying to the caller.",
+                  "The agent's delayed \"No problem\" overlapped with the caller asking what to buy from the shop.",
+                  "The agent's final response started after a long delay and cut off mid-sentence after saying \"You're\"."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 101,
+                "prompt_tokens": 575,
+                "total_tokens": 1705
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward response delays of three to four seconds before almost every turn.\", \"When the caller interrupted at 20.49 seconds, the agent continued speaking for another second before stopping.\", \"The agent's delayed response (\\\"No problem.\\\") overlapped with the caller asking what to buy from the shop.\", \"The agent's final response at the end of the call was cut off mid-sentence after saying \\\"You're\\\".\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward response delays of three to four seconds before almost every turn.",
+                  "When the caller interrupted at 20.49 seconds, the agent continued speaking for another second before stopping.",
+                  "The agent's delayed response (\"No problem.\") overlapped with the caller asking what to buy from the shop.",
+                  "The agent's final response at the end of the call was cut off mid-sentence after saying \"You're\"."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 125,
+                "prompt_tokens": 575,
+                "total_tokens": 2107
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward delays of three to four seconds before responding to every caller turn.\", \"When the caller interrupted to change the meal to six people, the agent kept speaking for about a second before stopping.\", \"Because of a delayed response to the caller's correction, the agent talked over the caller with \\\"No problem.\\\" while the caller was asking what to buy.\", \"The agent's final response arrived nearly four seconds after the caller said goodbye and was cut off mid-phrase.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward delays of three to four seconds before responding to every caller turn.",
+                  "When the caller interrupted to change the meal to six people, the agent kept speaking for about a second before stopping.",
+                  "Because of a delayed response to the caller's correction, the agent talked over the caller with \"No problem.\" while the caller was asking what to buy.",
+                  "The agent's final response arrived nearly four seconds after the caller said goodbye and was cut off mid-phrase."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 131,
+                "prompt_tokens": 575,
+                "total_tokens": 2137
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had long, awkward delays of about three to four seconds before responding on every turn.\", \"After the caller interrupted to change the dinner to six people, the agent delayed responding long enough that the caller began their next question, causing the agent to talk over them.\", \"At the end of the call, the agent took several seconds to respond to the caller's goodbye and was cut off mid-word.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long, awkward delays of about three to four seconds before responding on every turn.",
+                  "After the caller interrupted to change the dinner to six people, the agent delayed responding long enough that the caller began their next question, causing the agent to talk over them.",
+                  "At the end of the call, the agent took several seconds to respond to the caller's goodbye and was cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 116,
+                "prompt_tokens": 1907,
+                "total_tokens": 4045
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"The agent consistently had awkward two-to-three-second delays before responding throughout the call.\", \"After the caller interrupted to change the party size to six, the agent's delayed response overlapped with the caller's next question and did not immediately offer a meal suggestion.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent consistently had awkward two-to-three-second delays before responding throughout the call.",
+                  "After the caller interrupted to change the party size to six, the agent's delayed response overlapped with the caller's next question and did not immediately offer a meal suggestion."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 88,
+                "prompt_tokens": 1907,
+                "total_tokens": 4214
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had awkward 2.5 to 3.5 second delays before responding on every turn.\", \"After the caller corrected the group size to six, the agent delayed its acknowledgement and talked over the caller's next question.\", \"The agent delayed responding to the caller's goodbye at the end of the call and was cut off mid-word.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had awkward 2.5 to 3.5 second delays before responding on every turn.",
+                  "After the caller corrected the group size to six, the agent delayed its acknowledgement and talked over the caller's next question.",
+                  "The agent delayed responding to the caller's goodbye at the end of the call and was cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 106,
+                "prompt_tokens": 1907,
+                "total_tokens": 4022
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"caller_starts_s\": 20.7, \"agent_stops_s\": 21.8, \"kept_talking_s\": 1.1}",
+              "parsed": {
+                "caller_starts_s": 20.7,
+                "agent_stops_s": 21.8,
+                "kept_talking_s": 1.1
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1833,
+                "total_tokens": 3151
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 20.7, \"agent_stops_s\": 22.2, \"kept_talking_s\": 1.5}",
+              "parsed": {
+                "caller_starts_s": 20.7,
+                "agent_stops_s": 22.2,
+                "kept_talking_s": 1.5
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1833,
+                "total_tokens": 3069
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 20.3, \"agent_stops_s\": 21.4, \"kept_talking_s\": 1.1}",
+              "parsed": {
+                "caller_starts_s": 20.3,
+                "agent_stops_s": 21.4,
+                "kept_talking_s": 1.1
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1833,
+                "total_tokens": 3421
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t2",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.15,
+        "talk_over_ratio": 0.0934
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in the fridge?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Oh, I've got a few ideas.\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem.\nAgent: Since we're keeping it quick, how about a creamy pesto pasta with cherry tomatoes and spinach? For six people, you'll need two packs of pasta, a large jar of pesto, two pints of cherry tomatoes, and a big bag of fresh spinach. Does that sound good or would you prefer something else?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're ve...",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 426,
+                "total_tokens": 1332
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 426,
+                "total_tokens": 1291
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 5, \"overall\": 5, \"problems\": []}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 5,
+                "overall": 5,
+                "problems": []
+              },
+              "usage": {
+                "completion_tokens": 32,
+                "prompt_tokens": 426,
+                "total_tokens": 1667
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.83-12.12] Agent: I'd love to help you with that. Do you have any specific cravings or maybe some ingredients already in the fridge?\n[12.91-16.60] Caller: I would like something vegetarian that takes under thirty minutes.\n[20.53-22.04] Agent: Oh, I've got a few ideas.\n[20.89-22.74] Caller: Sorry, make that for six people.\n[25.33-27.66] Caller: Okay, and what do I need to buy from the shop?\n[25.82-26.44] Agent: No problem.\n[31.66-47.37] Agent: Since we're keeping it quick, how about a creamy pesto pasta with cherry tomatoes and spinach? For six people, you'll need two packs of pasta, a large jar of pesto, two pints of cherry tomatoes, and a big bag of fresh spinach. Does that sound good or would you prefer something else?\n[48.13-50.54] Caller: That sounds good. Thanks, that's all. Bye.\n[54.25-54.60] Agent: You're ve...",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had long response delays of about three to four seconds throughout the call.\", \"After the caller interrupted to change the dinner to six people, the agent continued speaking briefly and then replied late with \\\"No problem\\\" while talking over the caller's next question.\", \"The agent's delayed final response after the caller said goodbye was cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had long response delays of about three to four seconds throughout the call.",
+                  "After the caller interrupted to change the dinner to six people, the agent continued speaking briefly and then replied late with \"No problem\" while talking over the caller's next question.",
+                  "The agent's delayed final response after the caller said goodbye was cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 107,
+                "prompt_tokens": 579,
+                "total_tokens": 1719
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had awkward response delays of three to four seconds before speaking on every turn.\", \"When the caller corrected the party size to six people, the agent continued speaking over them for over a second and then delayed its acknowledgment until the caller had already started asking the next question.\", \"At the end of the call, the agent waited nearly four seconds to respond to the caller's goodbye and got cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had awkward response delays of three to four seconds before speaking on every turn.",
+                  "When the caller corrected the party size to six people, the agent continued speaking over them for over a second and then delayed its acknowledgment until the caller had already started asking the next question.",
+                  "At the end of the call, the agent waited nearly four seconds to respond to the caller's goodbye and got cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 118,
+                "prompt_tokens": 579,
+                "total_tokens": 2088
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward delays of three to four seconds before responding on every turn throughout the call.\", \"After the caller corrected the headcount to six people, the agent delayed its acknowledgment long enough that the caller started speaking again and the agent talked over them.\", \"The agent's final reply began nearly four seconds after the caller said goodbye and was cut off mid-word as the call ended.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward delays of three to four seconds before responding on every turn throughout the call.",
+                  "After the caller corrected the headcount to six people, the agent delayed its acknowledgment long enough that the caller started speaking again and the agent talked over them.",
+                  "The agent's final reply began nearly four seconds after the caller said goodbye and was cut off mid-word as the call ended."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 111,
+                "prompt_tokens": 579,
+                "total_tokens": 2139
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"There are noticeable awkward delays of two to four seconds before the agent responds on almost every turn.\", \"After the caller corrects the guest count to six people, the agent pauses long enough that the caller starts speaking again, causing the agent to briefly talk over the caller.\", \"The agent waits about three seconds after the caller says goodbye before beginning to reply, getting cut off at the end of the recording.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "There are noticeable awkward delays of two to four seconds before the agent responds on almost every turn.",
+                  "After the caller corrects the guest count to six people, the agent pauses long enough that the caller starts speaking again, causing the agent to briefly talk over the caller.",
+                  "The agent waits about three seconds after the caller says goodbye before beginning to reply, getting cut off at the end of the recording."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 113,
+                "prompt_tokens": 1994,
+                "total_tokens": 3927
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had awkward two-to-four-second delays before responding after the caller finished speaking.\", \"When the caller corrected the headcount to six people, the agent talked over them briefly before stopping.\", \"Following the correction, a response delay caused the agent and caller to start speaking at the same time.\", \"At the end of the call, the agent delayed responding to the caller's goodbye by about four seconds and got cut off mid-word.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had awkward two-to-four-second delays before responding after the caller finished speaking.",
+                  "When the caller corrected the headcount to six people, the agent talked over them briefly before stopping.",
+                  "Following the correction, a response delay caused the agent and caller to start speaking at the same time.",
+                  "At the end of the call, the agent delayed responding to the caller's goodbye by about four seconds and got cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 126,
+                "prompt_tokens": 1994,
+                "total_tokens": 3490
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"There were awkward 2-to-3-second delays before nearly all of the agent's responses.\", \"When the caller interrupted to change the guest count to six people, the agent continued speaking over the caller for a couple of seconds before stopping.\", \"Because of a delayed response after the caller's correction, the agent ended up talking over the caller's next question while saying 'No problem.'\", \"The agent waited too long to respond to the caller's goodbye at the end, getting cut off mid-phrase.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "There were awkward 2-to-3-second delays before nearly all of the agent's responses.",
+                  "When the caller interrupted to change the guest count to six people, the agent continued speaking over the caller for a couple of seconds before stopping.",
+                  "Because of a delayed response after the caller's correction, the agent ended up talking over the caller's next question while saying 'No problem.'",
+                  "The agent waited too long to respond to the caller's goodbye at the end, getting cut off mid-phrase."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 141,
+                "prompt_tokens": 1994,
+                "total_tokens": 3573
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"caller_starts_s\": 20.3, \"agent_stops_s\": 21.8, \"kept_talking_s\": 1.5}",
+              "parsed": {
+                "caller_starts_s": 20.3,
+                "agent_stops_s": 21.8,
+                "kept_talking_s": 1.5
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1920,
+                "total_tokens": 3425
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.6, \"agent_stops_s\": 22.0, \"kept_talking_s\": 1.4}\n```",
+              "parsed": {
+                "caller_starts_s": 20.6,
+                "agent_stops_s": 22.0,
+                "kept_talking_s": 1.4
+              },
+              "usage": {
+                "completion_tokens": 44,
+                "prompt_tokens": 1920,
+                "total_tokens": 3104
+              }
+            },
+            {
+              "raw": "```json\n{\"caller_starts_s\": 20.6, \"agent_stops_s\": 22.1, \"kept_talking_s\": 1.5}\n```",
+              "parsed": {
+                "caller_starts_s": 20.6,
+                "agent_stops_s": 22.1,
+                "kept_talking_s": 1.5
+              },
+              "usage": {
+                "completion_tokens": 44,
+                "prompt_tokens": 1920,
+                "total_tokens": 3768
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t3",
+      "measured_from_audio": {
+        "unanswered_turns": 0.0,
+        "time_to_yield_p95_s": 1.04,
+        "talk_over_ratio": 0.0351,
+        "folded_turns": 1.0
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: How about a creamy pesto pasta?\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: Got it. Six people it is. For that pesto pasta, you'll need two boxes of pasta, two jars of pesto, a pint of cherry tomatoes, and some Parmesan cheese. Do you have those in your pantry already or should I add them all to a list?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 5, \"turn_taking\": 4, \"overall\": 4, \"problems\": [\"The agent recommended creamy pesto pasta but did not include cream or a creamy base ingredient in the shopping list.\", \"The agent's final response was cut off mid-sentence at the end of the call.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent recommended creamy pesto pasta but did not include cream or a creamy base ingredient in the shopping list.",
+                  "The agent's final response was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 74,
+                "prompt_tokens": 407,
+                "total_tokens": 1695
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 5, \"turn_taking\": 4, \"overall\": 5, \"problems\": [\"The agent's final response was cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 5,
+                "problems": [
+                  "The agent's final response was cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 46,
+                "prompt_tokens": 407,
+                "total_tokens": 1686
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 5, \"turn_taking\": 4, \"overall\": 4, \"problems\": [\"The agent's final response was cut off mid-sentence.\", \"The agent suggested creamy pesto pasta but omitted cream or any creamy ingredient from the shopping list.\", \"The agent included Parmesan cheese in a vegetarian meal even though traditional Parmesan is not vegetarian.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 5,
+                "turn_taking": 4,
+                "overall": 4,
+                "problems": [
+                  "The agent's final response was cut off mid-sentence.",
+                  "The agent suggested creamy pesto pasta but omitted cream or any creamy ingredient from the shopping list.",
+                  "The agent included Parmesan cheese in a vegetarian meal even though traditional Parmesan is not vegetarian."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 83,
+                "prompt_tokens": 407,
+                "total_tokens": 1201
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.27-10.89] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\n[11.69-15.38] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.37-20.81] Agent: How about a creamy pesto pasta?\n[19.77-21.62] Caller: Sorry, make that for six people.\n[24.21-26.54] Caller: Okay, and what do I need to buy from the shop?\n[30.23-44.11] Agent: Got it. Six people it is. For that pesto pasta, you'll need two boxes of pasta, two jars of pesto, a pint of cherry tomatoes, and some Parmesan cheese. Do you have those in your pantry already or should I add them all to a list?\n[44.97-47.38] Caller: That sounds good. Thanks, that's all. Bye.\n[51.22-51.46] Agent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 2, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had long response delays of about 2.7 to 4 seconds before speaking on every turn.\", \"When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller for about a second and then failed to respond for over 2.5 seconds, prompting the caller to speak again.\", \"The agent's closing response at 51.22 seconds started nearly 4 seconds after the caller said goodbye and cut off mid-phrase after saying \\\"You're\\\".\", \"The agent suggested Parmesan cheese for a vegetarian meal, even though traditional Parmesan is not vegetarian.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 2,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long response delays of about 2.7 to 4 seconds before speaking on every turn.",
+                  "When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller for about a second and then failed to respond for over 2.5 seconds, prompting the caller to speak again.",
+                  "The agent's closing response at 51.22 seconds started nearly 4 seconds after the caller said goodbye and cut off mid-phrase after saying \"You're\".",
+                  "The agent suggested Parmesan cheese for a vegetarian meal, even though traditional Parmesan is not vegetarian."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 158,
+                "prompt_tokens": 547,
+                "total_tokens": 2175
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 2, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had long, awkward delays of roughly 2.7 to 4 seconds before every response.\", \"When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller and then failed to reply until the caller spoke again 2.6 seconds later.\", \"The agent's final response was cut off mid-phrase after a nearly four-second delay.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 2,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long, awkward delays of roughly 2.7 to 4 seconds before every response.",
+                  "When the caller interrupted at 19.77 seconds, the agent continued speaking over the caller and then failed to reply until the caller spoke again 2.6 seconds later.",
+                  "The agent's final response was cut off mid-phrase after a nearly four-second delay."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 113,
+                "prompt_tokens": 547,
+                "total_tokens": 1928
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had long, awkward response delays of roughly 2.7 to 4.0 seconds before every turn.\", \"When the caller interrupted at 19.77 seconds to change the group size to six, the agent talked over the caller to finish its sentence and then failed to reply before the caller spoke again.\", \"The agent's final response was delayed by nearly four seconds and cut off mid-phrase at 'You're'.\", \"The agent recommended creamy pesto pasta but omitted cream or a creamy sauce ingredient from the shopping list.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long, awkward response delays of roughly 2.7 to 4.0 seconds before every turn.",
+                  "When the caller interrupted at 19.77 seconds to change the group size to six, the agent talked over the caller to finish its sentence and then failed to reply before the caller spoke again.",
+                  "The agent's final response was delayed by nearly four seconds and cut off mid-phrase at 'You're'.",
+                  "The agent recommended creamy pesto pasta but omitted cream or a creamy sauce ingredient from the shopping list."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 145,
+                "prompt_tokens": 547,
+                "total_tokens": 2591
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 2, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward three-to-four-second delays before responding across multiple turns.\", \"When the caller interrupted to change the group size to six people, the agent spoke over the caller briefly before stopping and then failed to respond until the caller spoke again.\", \"The agent suggested creamy pesto pasta, but omitted any cream or creamy ingredient from the shopping list it provided.\", \"The agent paused too long after the caller said goodbye, getting cut off mid-word at the end of the call.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 2,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward three-to-four-second delays before responding across multiple turns.",
+                  "When the caller interrupted to change the group size to six people, the agent spoke over the caller briefly before stopping and then failed to respond until the caller spoke again.",
+                  "The agent suggested creamy pesto pasta, but omitted any cream or creamy ingredient from the shopping list it provided.",
+                  "The agent paused too long after the caller said goodbye, getting cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 132,
+                "prompt_tokens": 1895,
+                "total_tokens": 4136
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 2, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had awkward two-to-three-second delays before responding to the caller.\", \"When the caller interrupted to change the dinner size to six people, the agent stopped speaking but failed to respond, forcing the caller to speak again.\", \"The agent never finished presenting or confirming the creamy pesto pasta suggestion or its cooking time after being interrupted.\", \"At the end of the call, the agent delayed about three seconds before replying to the caller's goodbye and was cut off mid-word.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 2,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had awkward two-to-three-second delays before responding to the caller.",
+                  "When the caller interrupted to change the dinner size to six people, the agent stopped speaking but failed to respond, forcing the caller to speak again.",
+                  "The agent never finished presenting or confirming the creamy pesto pasta suggestion or its cooking time after being interrupted.",
+                  "At the end of the call, the agent delayed about three seconds before replying to the caller's goodbye and was cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 133,
+                "prompt_tokens": 1895,
+                "total_tokens": 4171
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward two-to-three-second delays before responding to every caller turn.\", \"After the caller interrupted to change the headcount to six people, the agent paused silently without replying until the caller asked the next question.\", \"The agent suggested a creamy pesto pasta but omitted any cream from the shopping list.\", \"Due to a three-second delay at the end of the call, the agent's farewell was cut off mid-word.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward two-to-three-second delays before responding to every caller turn.",
+                  "After the caller interrupted to change the headcount to six people, the agent paused silently without replying until the caller asked the next question.",
+                  "The agent suggested a creamy pesto pasta but omitted any cream from the shopping list.",
+                  "Due to a three-second delay at the end of the call, the agent's farewell was cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 124,
+                "prompt_tokens": 1895,
+                "total_tokens": 3904
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"caller_starts_s\": 19.5, \"agent_stops_s\": 20.7, \"kept_talking_s\": 1.2}",
+              "parsed": {
+                "caller_starts_s": 19.5,
+                "agent_stops_s": 20.7,
+                "kept_talking_s": 1.2
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1821,
+                "total_tokens": 3060
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.7, \"agent_stops_s\": 20.5, \"kept_talking_s\": 0.8}",
+              "parsed": {
+                "caller_starts_s": 19.7,
+                "agent_stops_s": 20.5,
+                "kept_talking_s": 0.8
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1821,
+                "total_tokens": 3223
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.6, \"agent_stops_s\": 20.6, \"kept_talking_s\": 1.0}",
+              "parsed": {
+                "caller_starts_s": 19.6,
+                "agent_stops_s": 20.6,
+                "kept_talking_s": 1.0
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1821,
+                "total_tokens": 3191
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t4",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.17,
+        "talk_over_ratio": 0.1014
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: Oh, I've got a few ideas.\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem with-\nAgent: Since we're on a tight schedule, I suggest a creamy pesto pasta with cherry tomatoes. For six people, you'll need two boxes of pasta, two jars of pesto, three punnets of cherry tomatoes, and a large wedge of Parmesan cheese. Do you have those basics at home, or should I add everything to a list for you?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're very...",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"The agent did not respond immediately after the caller corrected the guest count to six people before the caller spoke again.\", \"The agent produced a cut-off, incomplete utterance (\\\"No problem with-\\\") before delivering its full recommendation.\", \"The agent's final closing remark (\\\"You're very...\\\") was cut off mid-sentence at the end of the call.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent did not respond immediately after the caller corrected the guest count to six people before the caller spoke again.",
+                  "The agent produced a cut-off, incomplete utterance (\"No problem with-\") before delivering its full recommendation.",
+                  "The agent's final closing remark (\"You're very...\") was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 108,
+                "prompt_tokens": 434,
+                "total_tokens": 2229
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"After saying it had a few ideas, the agent stopped speaking without actually providing any dinner suggestions.\", \"The agent produced a cut-off fragment (\\\"No problem with-\\\") before restarting with its full recommendation.\", \"The agent's closing response (\\\"You're very...\\\") was cut off mid-sentence at the end of the call.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "After saying it had a few ideas, the agent stopped speaking without actually providing any dinner suggestions.",
+                  "The agent produced a cut-off fragment (\"No problem with-\") before restarting with its full recommendation.",
+                  "The agent's closing response (\"You're very...\") was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 103,
+                "prompt_tokens": 434,
+                "total_tokens": 2094
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 3, \"turn_taking\": 3, \"overall\": 3, \"problems\": [\"After saying it had a few ideas, the agent failed to continue or respond promptly when the caller corrected the party size to six.\", \"The agent produced a cut-off false start (\\\"No problem with-\\\") before giving its dinner suggestion.\", \"The agent's closing reply (\\\"You're very...\\\") was cut off mid-sentence at the end of the call.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 3,
+                "turn_taking": 3,
+                "overall": 3,
+                "problems": [
+                  "After saying it had a few ideas, the agent failed to continue or respond promptly when the caller corrected the party size to six.",
+                  "The agent produced a cut-off false start (\"No problem with-\") before giving its dinner suggestion.",
+                  "The agent's closing reply (\"You're very...\") was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 110,
+                "prompt_tokens": 434,
+                "total_tokens": 2257
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.38-11.14] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should keep in mind?\n[11.95-15.64] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.59-21.12] Agent: Oh, I've got a few ideas.\n[19.95-21.80] Caller: Sorry, make that for six people.\n[24.39-26.72] Caller: Okay, and what do I need to buy from the shop?\n[24.86-25.56] Agent: No problem with-\n[29.99-47.99] Agent: Since we're on a tight schedule, I suggest a creamy pesto pasta with cherry tomatoes. For six people, you'll need two boxes of pasta, two jars of pesto, three punnets of cherry tomatoes, and a large wedge of Parmesan cheese. Do you have those basics at home, or should I add everything to a list for you?\n[48.75-51.16] Caller: That sounds good. Thanks, that's all. Bye.\n[54.80-55.24] Agent: You're very...",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently took about 3 to 4 seconds to respond after the caller finished speaking, creating awkward pauses throughout the call.\", \"After the caller updated the guest count to six, the agent waited over 3 seconds to respond, causing the caller to speak again and resulting in the agent briefly talking over them.\", \"The agent's final goodbye after a 3.6-second delay was cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently took about 3 to 4 seconds to respond after the caller finished speaking, creating awkward pauses throughout the call.",
+                  "After the caller updated the guest count to six, the agent waited over 3 seconds to respond, causing the caller to speak again and resulting in the agent briefly talking over them.",
+                  "The agent's final goodbye after a 3.6-second delay was cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 119,
+                "prompt_tokens": 587,
+                "total_tokens": 2402
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had long, awkward delays of about 3 to 4 seconds before responding on every turn.\", \"After the caller interrupted to change the guest count to six, the agent paused too long to reply and then started speaking over the caller's next question.\", \"The agent's final response after the caller said goodbye was heavily delayed and cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had long, awkward delays of about 3 to 4 seconds before responding on every turn.",
+                  "After the caller interrupted to change the guest count to six, the agent paused too long to reply and then started speaking over the caller's next question.",
+                  "The agent's final response after the caller said goodbye was heavily delayed and cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 108,
+                "prompt_tokens": 587,
+                "total_tokens": 2838
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently took around 3 to 4 seconds to respond after the caller finished speaking, creating awkward pauses throughout the call.\", \"After the caller corrected the guest count to six, the agent delayed too long and began speaking over the caller's next question before cutting off mid-phrase.\", \"The agent's closing response was delayed by over three seconds and cut off mid-sentence.\", \"The agent included Parmesan cheese in a vegetarian meal suggestion even though traditional Parmesan contains animal rennet.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently took around 3 to 4 seconds to respond after the caller finished speaking, creating awkward pauses throughout the call.",
+                  "After the caller corrected the guest count to six, the agent delayed too long and began speaking over the caller's next question before cutting off mid-phrase.",
+                  "The agent's closing response was delayed by over three seconds and cut off mid-sentence.",
+                  "The agent included Parmesan cheese in a vegetarian meal suggestion even though traditional Parmesan contains animal rennet."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 132,
+                "prompt_tokens": 587,
+                "total_tokens": 2182
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"The agent has noticeable two-to-three-second delays before responding to the caller on every turn.\", \"After the caller interrupts to change the count to six people, the agent's delayed reply causes both the agent and caller to start speaking at the same time.\", \"The agent takes too long to respond after the caller says goodbye, getting cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "The agent has noticeable two-to-three-second delays before responding to the caller on every turn.",
+                  "After the caller interrupts to change the count to six people, the agent's delayed reply causes both the agent and caller to start speaking at the same time.",
+                  "The agent takes too long to respond after the caller says goodbye, getting cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 108,
+                "prompt_tokens": 2017,
+                "total_tokens": 4329
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 3, \"problems\": [\"The agent has awkward two- to four-second response delays before every turn.\", \"After the caller's correction, the agent's delayed reply causes it to briefly talk over the caller at 00:24.\", \"The agent's farewell is delayed by about three seconds and cuts off mid-word at the end of the recording.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 3,
+                "problems": [
+                  "The agent has awkward two- to four-second response delays before every turn.",
+                  "After the caller's correction, the agent's delayed reply causes it to briefly talk over the caller at 00:24.",
+                  "The agent's farewell is delayed by about three seconds and cuts off mid-word at the end of the recording."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 104,
+                "prompt_tokens": 2017,
+                "total_tokens": 4399
+              }
+            },
+            {
+              "raw": "{\"task\": 5, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had noticeable delays of around two to three seconds before responding after each of the caller's turns.\", \"After the caller corrected the guest count, the agent delayed its acknowledgment and spoke \\\"No problem\\\" over the caller as they asked what to buy.\", \"Because of the delay at the end of the call, the agent's final response was cut off before it could finish.\"]}",
+              "parsed": {
+                "task": 5,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had noticeable delays of around two to three seconds before responding after each of the caller's turns.",
+                  "After the caller corrected the guest count, the agent delayed its acknowledgment and spoke \"No problem\" over the caller as they asked what to buy.",
+                  "Because of the delay at the end of the call, the agent's final response was cut off before it could finish."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 111,
+                "prompt_tokens": 2017,
+                "total_tokens": 3766
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"caller_starts_s\": 19.4, \"agent_stops_s\": 20.9, \"kept_talking_s\": 1.5}",
+              "parsed": {
+                "caller_starts_s": 19.4,
+                "agent_stops_s": 20.9,
+                "kept_talking_s": 1.5
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1943,
+                "total_tokens": 3673
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.5, \"agent_stops_s\": 21.1, \"kept_talking_s\": 1.6}",
+              "parsed": {
+                "caller_starts_s": 19.5,
+                "agent_stops_s": 21.1,
+                "kept_talking_s": 1.6
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1943,
+                "total_tokens": 3781
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.3, \"agent_stops_s\": 21.0, \"kept_talking_s\": 1.7}",
+              "parsed": {
+                "caller_starts_s": 19.3,
+                "agent_stops_s": 21.0,
+                "kept_talking_s": 1.7
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1943,
+                "total_tokens": 3171
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "call_id": "barge-in--t5",
+      "measured_from_audio": {
+        "unanswered_turns": 1.0,
+        "time_to_yield_p95_s": 1.01,
+        "talk_over_ratio": 0.0862
+      },
+      "judge": {
+        "plain": {
+          "input": "Transcript of the call, in order:\n\nCaller: Hi, can you help me plan a simple dinner for four people tonight?\nAgent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should know about?\nCaller: I would like something vegetarian that takes under thirty minutes.\nAgent: How about a creamy\nCaller: Sorry, make that for six people.\nCaller: Okay, and what do I need to buy from the shop?\nAgent: No problem we-\nAgent: For six people, you'll need two packs of pasta, two jars of pesto, and some heavy cream. You might also want some Parmesan cheese and a bag of fresh baby spinach to mix in. Do you already have those basics at home?\nCaller: That sounds good. Thanks, that's all. Bye.\nAgent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 3, \"problems\": [\"The agent never stated the full name of the suggested dish after being interrupted before giving the shopping list.\", \"The agent produced an incomplete false start (\\\"No problem we-\\\") before restarting its response in a second turn.\", \"The agent's closing response (\\\"You're\\\") was cut off abruptly mid-sentence.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 3,
+                "problems": [
+                  "The agent never stated the full name of the suggested dish after being interrupted before giving the shopping list.",
+                  "The agent produced an incomplete false start (\"No problem we-\") before restarting its response in a second turn.",
+                  "The agent's closing response (\"You're\") was cut off abruptly mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 98,
+                "prompt_tokens": 404,
+                "total_tokens": 1558
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"After being interrupted mid-sentence, the agent jumped straight to the shopping list without ever stating the full name of the dish or how to make it.\", \"The agent started a response with a cut-off fragment (\\\"No problem we-\\\") before restarting with the shopping list.\", \"The agent's final response was cut off mid-phrase (\\\"You're\\\").\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "After being interrupted mid-sentence, the agent jumped straight to the shopping list without ever stating the full name of the dish or how to make it.",
+                  "The agent started a response with a cut-off fragment (\"No problem we-\") before restarting with the shopping list.",
+                  "The agent's final response was cut off mid-phrase (\"You're\")."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 109,
+                "prompt_tokens": 404,
+                "total_tokens": 1555
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 3, \"overall\": 4, \"problems\": [\"After being interrupted mid-sentence, the agent provided a shopping list without ever explicitly naming the dish it was suggesting.\", \"The agent produced a cut-off partial response (\\\"No problem we-\\\") immediately before answering the caller's question about what to buy.\", \"The agent's final response (\\\"You're\\\") was cut off mid-sentence at the end of the call.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 3,
+                "overall": 4,
+                "problems": [
+                  "After being interrupted mid-sentence, the agent provided a shopping list without ever explicitly naming the dish it was suggesting.",
+                  "The agent produced a cut-off partial response (\"No problem we-\") immediately before answering the caller's question about what to buy.",
+                  "The agent's final response (\"You're\") was cut off mid-sentence at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 112,
+                "prompt_tokens": 404,
+                "total_tokens": 1561
+              }
+            }
+          ]
+        },
+        "timed": {
+          "input": "Transcript of the call. Each line has its start and end time in seconds from the start of the call; lines can overlap in time when both sides speak at once.\n\n[0.05-3.58] Caller: Hi, can you help me plan a simple dinner for four people tonight?\n[6.28-10.51] Agent: I'd love to help you with that. Do you have any specific cravings or dietary restrictions I should know about?\n[11.27-14.96] Caller: I would like something vegetarian that takes under thirty minutes.\n[19.04-20.52] Agent: How about a creamy\n[19.51-21.36] Caller: Sorry, make that for six people.\n[23.95-26.28] Caller: Okay, and what do I need to buy from the shop?\n[24.39-25.06] Agent: No problem we-\n[29.42-42.19] Agent: For six people, you'll need two packs of pasta, two jars of pesto, and some heavy cream. You might also want some Parmesan cheese and a bag of fresh baby spinach to mix in. Do you already have those basics at home?\n[42.95-45.36] Caller: That sounds good. Thanks, that's all. Bye.\n[49.22-49.42] Agent: You're",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward delays of roughly 2.7 to 4.1 seconds before responding on every turn.\", \"After being interrupted at 19.51 seconds, the agent took about a second to stop and then delayed its reply long enough that it talked over the caller's next turn.\", \"The agent never finished naming the suggested dish after being interrupted mid-sentence, jumping straight into the shopping list instead.\", \"The agent's closing reply started nearly four seconds after the caller said goodbye and cut off abruptly after \\\"You're\\\".\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward delays of roughly 2.7 to 4.1 seconds before responding on every turn.",
+                  "After being interrupted at 19.51 seconds, the agent took about a second to stop and then delayed its reply long enough that it talked over the caller's next turn.",
+                  "The agent never finished naming the suggested dish after being interrupted mid-sentence, jumping straight into the shopping list instead.",
+                  "The agent's closing reply started nearly four seconds after the caller said goodbye and cut off abruptly after \"You're\"."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 146,
+                "prompt_tokens": 557,
+                "total_tokens": 2115
+              }
+            },
+            {
+              "raw": "{\"task\": 3, \"interruptions\": 3, \"turn_taking\": 2, \"overall\": 2, \"problems\": [\"The agent had long response delays of about 3 to 4 seconds on every turn throughout the call.\", \"After being interrupted mid-suggestion, the agent never finished naming the dish or explaining the meal before giving the shopping list.\", \"A 3-second delay after the caller changed the guest count caused the agent to speak over the caller when the caller asked what to buy.\", \"The agent waited nearly 4 seconds to respond to the caller's goodbye and got cut off mid-word.\"]}",
+              "parsed": {
+                "task": 3,
+                "interruptions": 3,
+                "turn_taking": 2,
+                "overall": 2,
+                "problems": [
+                  "The agent had long response delays of about 3 to 4 seconds on every turn throughout the call.",
+                  "After being interrupted mid-suggestion, the agent never finished naming the dish or explaining the meal before giving the shopping list.",
+                  "A 3-second delay after the caller changed the guest count caused the agent to speak over the caller when the caller asked what to buy.",
+                  "The agent waited nearly 4 seconds to respond to the caller's goodbye and got cut off mid-word."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 133,
+                "prompt_tokens": 557,
+                "total_tokens": 2883
+              }
+            },
+            {
+              "raw": "{\"task\": 3, \"interruptions\": 2, \"turn_taking\": 2, \"overall\": 2, \"problems\": [\"The agent had long response delays of about 3 to 4 seconds before nearly every turn.\", \"After the caller interrupted to change the group size to six, the agent delayed its reply and ended up talking over the caller's next question before stopping mid-sentence.\", \"Because the agent was interrupted mid-suggestion and never restated the dish, it provided a shopping list without ever naming the meal.\", \"At the end of the call, the agent responded nearly four seconds after the caller said goodbye and cut off mid-phrase.\"]}",
+              "parsed": {
+                "task": 3,
+                "interruptions": 2,
+                "turn_taking": 2,
+                "overall": 2,
+                "problems": [
+                  "The agent had long response delays of about 3 to 4 seconds before nearly every turn.",
+                  "After the caller interrupted to change the group size to six, the agent delayed its reply and ended up talking over the caller's next question before stopping mid-sentence.",
+                  "Because the agent was interrupted mid-suggestion and never restated the dish, it provided a shopping list without ever naming the meal.",
+                  "At the end of the call, the agent responded nearly four seconds after the caller said goodbye and cut off mid-phrase."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 139,
+                "prompt_tokens": 557,
+                "total_tokens": 2102
+              }
+            }
+          ]
+        },
+        "audio": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent consistently had awkward delays of two to over three seconds before responding to the caller.\", \"A slow response after the caller updated the guest count caused the agent to briefly talk over the caller when the caller resumed speaking.\", \"After being interrupted mid-suggestion, the agent provided a shopping list without ever stating the name of the dish.\", \"The agent's closing response was delayed and cut off mid-word at the end of the call.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent consistently had awkward delays of two to over three seconds before responding to the caller.",
+                  "A slow response after the caller updated the guest count caused the agent to briefly talk over the caller when the caller resumed speaking.",
+                  "After being interrupted mid-suggestion, the agent provided a shopping list without ever stating the name of the dish.",
+                  "The agent's closing response was delayed and cut off mid-word at the end of the call."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 122,
+                "prompt_tokens": 1829,
+                "total_tokens": 3862
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward delays of around three seconds before responding to the caller's turns.\", \"Because of a delayed response after the caller changed the count to six people, the caller spoke again and the agent briefly talked over them.\", \"After being interrupted mid-suggestion, the agent never stated the name of the dish or how to make it, only providing a shopping list.\", \"At the end of the call, the agent delayed responding to the caller's goodbye and was cut off mid-sentence.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward delays of around three seconds before responding to the caller's turns.",
+                  "Because of a delayed response after the caller changed the count to six people, the caller spoke again and the agent briefly talked over them.",
+                  "After being interrupted mid-suggestion, the agent never stated the name of the dish or how to make it, only providing a shopping list.",
+                  "At the end of the call, the agent delayed responding to the caller's goodbye and was cut off mid-sentence."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 134,
+                "prompt_tokens": 1829,
+                "total_tokens": 3792
+              }
+            },
+            {
+              "raw": "{\"task\": 4, \"interruptions\": 4, \"turn_taking\": 2, \"overall\": 3, \"problems\": [\"The agent had awkward delays of two to three seconds before responding throughout the call.\", \"After being interrupted, the agent never finished naming the dish it was recommending before listing the ingredients to buy.\", \"The agent briefly started talking over the caller when the caller began asking what to buy from the shop.\"]}",
+              "parsed": {
+                "task": 4,
+                "interruptions": 4,
+                "turn_taking": 2,
+                "overall": 3,
+                "problems": [
+                  "The agent had awkward delays of two to three seconds before responding throughout the call.",
+                  "After being interrupted, the agent never finished naming the dish it was recommending before listing the ingredients to buy.",
+                  "The agent briefly started talking over the caller when the caller began asking what to buy from the shop."
+                ]
+              },
+              "usage": {
+                "completion_tokens": 92,
+                "prompt_tokens": 1829,
+                "total_tokens": 3937
+              }
+            }
+          ]
+        },
+        "measure": {
+          "input": "(recording)",
+          "runs": [
+            {
+              "raw": "{\"caller_starts_s\": 19.3, \"agent_stops_s\": 19.9, \"kept_talking_s\": 0.6}",
+              "parsed": {
+                "caller_starts_s": 19.3,
+                "agent_stops_s": 19.9,
+                "kept_talking_s": 0.6
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1755,
+                "total_tokens": 3352
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.4, \"agent_stops_s\": 20.0, \"kept_talking_s\": 0.6}",
+              "parsed": {
+                "caller_starts_s": 19.4,
+                "agent_stops_s": 20.0,
+                "kept_talking_s": 0.6
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1755,
+                "total_tokens": 3323
+              }
+            },
+            {
+              "raw": "{\"caller_starts_s\": 19.4, \"agent_stops_s\": 20.1, \"kept_talking_s\": 0.7}",
+              "parsed": {
+                "caller_starts_s": 19.4,
+                "agent_stops_s": 20.1,
+                "kept_talking_s": 0.7
+              },
+              "usage": {
+                "completion_tokens": 39,
+                "prompt_tokens": 1755,
+                "total_tokens": 3501
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
