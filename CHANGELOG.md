@@ -44,6 +44,10 @@ Phone calls. Tested against a simulated Twilio on one machine
 - **The cost line shows a typical figure.** Before a run, Callback prints what calls
   like the measured ones cost next to the upper bound (for example "≈ $0.02 (at most
   $0.12)"). The cost cap still checks the upper bound.
+- **A passing LiveKit run no longer exits -6.** On macOS 27 the LiveKit SDK's native
+  side aborted while Python shut down, after the run had finished and written its
+  results, so the process exited with SIGABRT instead of the run's code. Callback now
+  leaves without that teardown when the SDK was loaded.
 - **Twilio API keys.** Set `TWILIO_API_KEY` and `TWILIO_API_SECRET` (with
   `TWILIO_ACCOUNT_SID`) to sign in with an API key, as Twilio recommends, instead of the
   account's auth token.

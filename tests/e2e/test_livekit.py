@@ -149,11 +149,15 @@ def test_call_through_a_livekit_room(
     )
 
     done = run_cli("run", "scenarios", cwd=tmp_path)
-    assert done.returncode == 0, done.stdout + done.stderr
+    runs = tmp_path / ".callback" / "runs"
+    assert runs.is_dir(), done.stdout + done.stderr  # it stopped before any call
+    run_dir = max(runs.iterdir())
+    results = json.loads((run_dir / "results.json").read_text())
+    # F94: this failed once without a readable reason; name every failed check.
+    reasons = [r for s in results["scenarios"] for t in s["trials"] for r in t["failure_reasons"]]
+    assert done.returncode == 0, f"{reasons}\n{done.stdout[-3000:]}{done.stderr[-2000:]}"
     assert "Exception ignored" not in done.stderr  # the SDK's shutdown noise stays hidden
 
-    run_dir = max((tmp_path / ".callback" / "runs").iterdir())
-    results = json.loads((run_dir / "results.json").read_text())
     assert results["provider_models"]["llm"] == "gemini-flash-lite-latest"  # the default
     assert results["provider_models"]["scoring_stt"] == "small"
     [scenario] = results["scenarios"]
